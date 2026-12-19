@@ -5,8 +5,7 @@ Untuk 13 tahun ke atas. Tanpa login, tanpa iklan, tanpa server.
 
 ## Yang perlu diisi
 Semua ada di `js/config.js`:
-- `akun.youtube` : link kanal YouTube "Cerita Pak RT"
-- `akun.facebook` : link Halaman Facebook "Cerita Pak RT"
+- `produk.url` : link satu produk (misal Tantangan Hemat 30 Hari) yang tampil di layar akhir. Kosong = tidak tampil.
 - `episode.*` : link video per tema kartu (boleh kosong, otomatis pakai link kanal)
 - `ga4` : ID pengukuran Google Analytics 4 (contoh `G-ABC123XYZ`). Kosong = GA tidak dimuat.
 
@@ -21,4 +20,4 @@ Naikkan `VERSI` di `sw.js` (misal `kos-v1.0.1`) supaya pemain mendapat versi bar
 - `tools/simulasi.mjs` : simulasi ribuan permainan, jalankan `node tools/simulasi.mjs 5000`
 
 ## Event GA4
-`run_start` (mode), `run_end` (ending, day, menang, mode), `share` (jenis, cara, ending), `challenge_open`, `klik_akun`, `klik_episode`.
+`run_start` (mode), `run_end` (ending, day, menang, mode), `share` (jenis, cara, ending), `challenge_open`, `klik_akun`, `klik_episode`, `klik_produk`.

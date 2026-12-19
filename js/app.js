@@ -316,6 +316,9 @@ function tampilAkhir() {
     bd.hidden = false;
     bd.textContent = menangLawan ? 'Kamu mengalahkan temanmu! Kirim balik tantangannya.' : sk === tantanganTeman.skor ? 'Seri dengan temanmu. Seimbang, seperti saldo dua anak kos.' : 'Temanmu masih lebih jago. Coba lagi?';
   } else bd.hidden = true;
+  const pr = $('promoProduk');
+  if (CONFIG.produk && CONFIG.produk.url) { pr.hidden = false; pr.href = CONFIG.produk.url; pr.textContent = CONFIG.produk.teks + ' ▶'; pr.onclick = () => ga('klik_produk', { ending: st.akhir }); }
+  else pr.hidden = true;
   tampil('layarAkhir'); $('layarAkhir').scrollTop = 0;
   bunyi(menang ? 'menang' : 'kalah'); getar(menang ? [20, 60, 20] : 80);
   setTimeout(() => bunyi('meong'), 900);

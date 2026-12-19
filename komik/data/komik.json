@@ -1,7 +1,7 @@
 {
  "versi": 1,
  "judul": "Kasus Kos",
- "diperbarui": "2026-12-19T12:13:19.328Z",
+ "diperbarui": "2026-12-19T12:53:41.427Z",
  "volume": [
   {
    "no": 1,
@@ -56,6 +56,54 @@
       }
      ],
      "sumber": "smxtxo360uir2:emxtxsxgfhkrn"
+    },
+    {
+     "id": "v01e02",
+     "no": 2,
+     "judul": "Kasus Transformasi Kafe yang Tak Berubah",
+     "teaser": "Siapa dalang di balik akun transformasi kafe viral ini?",
+     "tanggal": "2026-12-19",
+     "rev": "mxuf4lo3",
+     "sampul": "vol-01/ep-02/sampul.jpg",
+     "halaman": [
+      {
+       "src": "vol-01/ep-02/01.jpg"
+      },
+      {
+       "src": "vol-01/ep-02/02.jpg"
+      },
+      {
+       "src": "vol-01/ep-02/03.jpg"
+      },
+      {
+       "src": "vol-01/ep-02/04.jpg"
+      },
+      {
+       "src": "vol-01/ep-02/05.jpg"
+      },
+      {
+       "src": "vol-01/ep-02/06.jpg"
+      },
+      {
+       "src": "vol-01/ep-02/07.jpg"
+      },
+      {
+       "src": "vol-01/ep-02/08.jpg"
+      },
+      {
+       "src": "vol-01/ep-02/09.jpg"
+      },
+      {
+       "src": "vol-01/ep-02/10.jpg"
+      },
+      {
+       "src": "vol-01/ep-02/11.jpg"
+      },
+      {
+       "src": "vol-01/ep-02/12.jpg"
+      }
+     ],
+     "sumber": "smxtxo360uir2:emxudupos3cu4"
     }
    ]
   }

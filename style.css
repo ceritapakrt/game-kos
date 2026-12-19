@@ -145,6 +145,7 @@ button { font-family: inherit; }
 .akhir-koleksi { font-size: 13px; opacity: .85; margin-bottom: 12px; }
 .akhir-tombol { display: flex; flex-direction: column; gap: 10px; }
 .baris2 { display: flex; gap: 10px; } .baris2 .btn { flex: 1; }
+.btn.komik { display: flex; align-items: center; justify-content: center; text-decoration: none; background: var(--oranye2); color: var(--coklat); }
 .akhir-ikuti { margin-top: 22px; background: rgba(255,246,229,.08); border-radius: 18px; padding: 14px; }
 .ikuti-judul { font-weight: 900; font-size: 17px; } .ikuti-sub { font-size: 13px; opacity: .8; margin: 4px 0 10px; }
 .ikuti-list { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }

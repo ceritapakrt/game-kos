@@ -460,6 +460,7 @@ function tampilKoleksi() {
   $('layarKoleksi').classList.add('aktif'); $('layarKoleksi').scrollTop = 0;
 }
 $('tblKoleksi').onclick = () => { bunyi('tap'); tampilKoleksi(); };
+document.querySelectorAll('[data-komik]').forEach((a) => a.addEventListener('click', () => ga('klik_komik', { dari: a.dataset.komik })));
 $('tblTutupKoleksi').onclick = () => { bunyi('tap'); tutupOverlay('layarKoleksi'); };
 
 // ---------- Menu ----------

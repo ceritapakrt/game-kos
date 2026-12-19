@@ -1,6 +1,6 @@
 // Service worker: game tetap bisa dimainkan offline setelah dibuka sekali.
 // Naikkan VERSI setiap kali ada perubahan file supaya pemain mendapat versi baru.
-const VERSI = 'kos-v1.1.0';
+const VERSI = 'kos-v1.1.1';
 const FILE = [
   './',
   'index.html',
@@ -57,7 +57,10 @@ self.addEventListener('activate', (e) => {
 });
 self.addEventListener('fetch', (e) => {
   const req = e.request;
-  if (req.method !== 'GET' || new URL(req.url).origin !== location.origin) return;
+  const url = new URL(req.url);
+  if (req.method !== 'GET' || url.origin !== location.origin) return;
+  // Komik (/komik/) tidak dilayani service worker game: episode baru harus langsung terlihat.
+  if (url.pathname.startsWith(new URL('komik', self.registration.scope).pathname)) return;
   if (req.mode === 'navigate') {
     e.respondWith(fetch(req).catch(() => caches.match('index.html')));
     return;

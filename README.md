@@ -37,3 +37,11 @@ Kartu baru otomatis ikut diacak di Main Bebas, Tantangan Hari Ini, dan Akhir Bul
 
 ## Event GA4
 `run_start` (mode, kondisi, jurus, sulit), `run_end` (ending, day, menang, mode, kondisi, jurus, sulit), `share` (jenis, cara, ending), `challenge_open`, `klik_akun`, `klik_episode`, `klik_produk`.
+
+## Komik Kasus Kos (flipbook)
+Alamat: `/komik/` (kos.littlefindsbylia.my.id/komik). Gratis, untuk 13 tahun ke atas. Belum ditautkan dari game; tombolnya dipasang nanti.
+- Episode diisi dari Studio Episode, tab ⬆️ Ekspor → **Kirim ke flipbook**. Tidak perlu mengubah kode.
+- Data semua episode ada di `komik/data/komik.json`: `volume[]` (no, judul, genre, deskripsi) → `episode[]` (id `v01e01`, no di dalam volume, judul, teaser, tanggal, rev, sampul, `halaman[]` berisi `src` dan `bonus: true` untuk halaman khusus flipbook).
+- Gambar per episode di `komik/vol-01/ep-01/` (01.jpg, 02.jpg, …, sampul.jpg kecil untuk daftar).
+- Service worker game sengaja tidak menyentuh `/komik/`, jadi episode baru langsung terlihat tanpa menaikkan `VERSI`.
+- Event GA4: `komik_buka`, `komik_halaman` (halaman, bonus), `komik_tamat`, `komik_lanjut`, `share` (jenis komik), `klik_akun` dan `klik_main_game` dengan `sumber: komik`.

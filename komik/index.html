@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kasus Kos · Komik Kos Tanggal Tua</title>
+<meta name="description" content="Kasus Kos, komik Kos Tanggal Tua dari serial Cerita Pak RT. Baca semua episode gratis, per volume, dengan halaman bonus yang tidak ada di Instagram. Untuk 13 tahun ke atas.">
+<meta name="theme-color" content="#1d1424">
+<meta property="og:title" content="Kasus Kos · Komik Kos Tanggal Tua">
+<meta property="og:description" content="Semua episode komik Kasus Kos dari serial Cerita Pak RT, gratis, plus halaman bonus.">
+<meta property="og:image" content="../ikon/og.png">
+<meta property="og:type" content="website">
+<meta name="rating" content="13+">
+<link rel="icon" href="../ikon/icon-192.png">
+<link rel="apple-touch-icon" href="../ikon/icon-192.png">
+<link rel="stylesheet" href="komik.css?v=1">
+</head>
+<body>
+<!-- PERPUSTAKAAN -->
+<main id="perpus" class="perpus">
+  <header class="kepala">
+    <a class="ke-game" href="../" data-game="kepala">◀ Main game</a>
+    <span class="lencana13">13+ <small>untuk 13 tahun ke atas</small></span>
+  </header>
+  <section class="sampul-situs">
+    <div class="kecil">Dari serial Cerita Pak RT</div>
+    <h1>KASUS KOS</h1>
+    <p class="sub">Komik Kos Tanggal Tua. Gratis, per volume, dengan halaman bonus yang hanya ada di sini.</p>
+  </section>
+  <nav id="lompatVol" class="lompat-vol" hidden></nav>
+  <div id="isiPerpus" class="isi-perpus"><p class="memuat">Memuat komik…</p></div>
+  <footer class="kaki">
+    <a class="btn utama" href="../" data-game="kaki">🎮 Main game: Bertahan Sampai Gajian</a>
+    <div class="ikuti-judul">Ikuti Cerita Pak RT</div>
+    <div class="ikuti-list" id="ikutiPerpus"></div>
+    <p class="catatan">Untuk 13 tahun ke atas · Gratis · Tanpa iklan</p>
+  </footer>
+</main>
+
+<!-- PEMBACA -->
+<section id="baca" class="baca" hidden aria-modal="true" role="dialog">
+  <header class="baca-atas">
+    <button id="tblTutup" class="ikon-btn" aria-label="Tutup">✕</button>
+    <div class="baca-judul"><small id="bacaVol"></small><b id="bacaJudul"></b></div>
+    <button id="tblSuara" class="ikon-btn" aria-label="Suara balik halaman">🔇</button>
+  </header>
+  <div class="panggung" id="panggung">
+    <div class="buku" id="buku">
+      <div class="hal bawah" id="halBawah"></div>
+      <div class="pembalik" id="pembalik" hidden>
+        <div class="muka depan" id="mukaDepan"></div>
+        <div class="muka belakang"></div>
+      </div>
+      <div class="bayang" id="bayang"></div>
+    </div>
+  </div>
+  <footer class="baca-bawah">
+    <button id="tblMundur" class="ikon-btn" aria-label="Halaman sebelumnya">◀</button>
+    <div class="jalur"><div class="jalur-isi" id="jalurIsi"></div><span id="nomorHal" class="nomor-hal"></span></div>
+    <button id="tblMaju" class="ikon-btn" aria-label="Halaman berikutnya">▶</button>
+  </footer>
+  <div id="lanjutKah" class="lanjut-kah" hidden>
+    <span id="lanjutTeks"></span>
+    <button id="tblDariAwal" class="kecil">Dari awal</button>
+  </div>
+</section>
+<div id="toast" class="toast" hidden></div>
+<script type="module" src="komik.js?v=1"></script>
+</body>
+</html>

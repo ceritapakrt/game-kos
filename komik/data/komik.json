@@ -1,7 +1,7 @@
 {
  "versi": 1,
  "judul": "Kasus Kos",
- "diperbarui": "2026-12-19T12:53:41.427Z",
+ "diperbarui": "2026-12-19T13:30:27.117Z",
  "volume": [
   {
    "no": 1,
@@ -104,6 +104,51 @@
       }
      ],
      "sumber": "smxtxo360uir2:emxudupos3cu4"
+    },
+    {
+     "id": "v01e03",
+     "no": 3,
+     "judul": "Kasus Kado Pengantin yang Tertukar",
+     "teaser": "Siapa yang menukar kado pengantin dengan figur koleksi?",
+     "tanggal": "2026-12-19",
+     "rev": "mxugfvl9",
+     "sampul": "vol-01/ep-03/sampul.jpg",
+     "halaman": [
+      {
+       "src": "vol-01/ep-03/01.jpg"
+      },
+      {
+       "src": "vol-01/ep-03/02.jpg"
+      },
+      {
+       "src": "vol-01/ep-03/03.jpg"
+      },
+      {
+       "src": "vol-01/ep-03/04.jpg"
+      },
+      {
+       "src": "vol-01/ep-03/05.jpg"
+      },
+      {
+       "src": "vol-01/ep-03/06.jpg"
+      },
+      {
+       "src": "vol-01/ep-03/07.jpg"
+      },
+      {
+       "src": "vol-01/ep-03/08.jpg"
+      },
+      {
+       "src": "vol-01/ep-03/09.jpg"
+      },
+      {
+       "src": "vol-01/ep-03/10.jpg"
+      },
+      {
+       "src": "vol-01/ep-03/11.jpg"
+      }
+     ],
+     "sumber": "smxtxo360uir2:emxufjr3p12cg"
     }
    ]
   }

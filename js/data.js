@@ -13,7 +13,11 @@ export const TOKOH = {
 
 export const LATAR = ['teras', 'dapur', 'jemuran', 'kamarmandi', 'warung', 'minimarket', 'gerbang', 'kamar'];
 
-export const KARTU = [
+import { KARTU_BARU, AKIBAT_BARU } from './kartu-baru.js';
+import { KARTU_TAMBAHAN } from './kartu-tambahan.js';
+export { BUSUR, KONDISI, JURUS } from './kartu-baru.js';
+
+const KARTU_DASAR = [
   { id: 1, t: 'butagih', e: 'curiga', l: 'teras', hari: [1, 3], yt: 'listrik',
     q: 'Listrik bulan ini naik. Patungan Rp25.000 ya, Nak. Hari ini.',
     a: { l: 'Bayar sekarang', s: -25, n: 5, r: { butagih: 1 }, e: 'senang', h: 'Lunas. Bu Tagih tersenyum. Dompetmu menangis dalam diam.' },
@@ -252,11 +256,11 @@ export const KARTU = [
 
   { id: 30, t: 'pakrt', e: 'kaget', l: 'warung', hari: [1, 8], yt: 'hemat',
     q: 'Warung buka kasbon! Bayar nanti... dengan bunga "pertemanan".',
-    a: { l: 'Ambil kasbon', k: 25, kasbon: 1, e: 'santai', later: [{ at: 10, id: 'bayarKasbon' }], h: 'Kenyang hari ini. Tagihannya datang hari 10.' },
+    a: { l: 'Ambil kasbon', k: 25, kasbon: 1, e: 'santai', later: [{ at: 'akhir', id: 'bayarKasbon' }], h: 'Kenyang hari ini. Tagihannya datang di hari terakhir.' },
     b: { l: 'Jangan', e: 'sinis', h: 'Kamu menolak kasbon. Perutmu menolak keputusanmu.' },
     x: { l: 'Kasbon atas nama Dodo', p: 0.45,
       w: { k: 25, e: 'kaget', later: [{ d: 3, id: 'dodoTahuKasbon' }], h: 'Kasbon tercatat atas nama Dodo. Dodo belum tahu. Belum.' },
-      f: { k: 25, n: -8, kasbon: 1, r: { dodo: -2 }, e: 'sinis', later: [{ at: 10, id: 'bayarKasbonDenda' }], h: 'Pemilik warung kenal Dodo. Kasbon tetap atas namamu, plus denda.' } } },
+      f: { k: 25, n: -8, kasbon: 1, r: { dodo: -2 }, e: 'sinis', later: [{ at: 'akhir', id: 'bayarKasbonDenda' }], h: 'Pemilik warung kenal Dodo. Kasbon tetap atas namamu, plus denda.' } } },
 
   { id: 31, t: 'butagih', e: 'curiga', l: 'gerbang',
     q: 'Itu siapa di belakangmu? Mau menginap? Tamu bayar Rp20.000.',
@@ -342,7 +346,7 @@ export const KARTU = [
 ];
 
 // Akibat berantai: muncul di awal hari tertentu. Tokoh mengingat pilihanmu.
-export const AKIBAT = {
+const AKIBAT_DASAR = {
   listrikBunga: { t: 'butagih', e: 'curiga', l: 'teras', q: 'Patungan listrik yang kamu tunda, sekarang Rp35.000. Bunga kesabaran Ibu.', s: -35, h: 'Kesabaran Bu Tagih ternyata berbunga. Bunganya lebih tinggi dari bank.' },
   bukuMerah: { t: 'butagih', e: 'marah', l: 'teras', q: 'Namamu ada di buku catatan merah. Denda moral Rp10.000.', s: -10, n: -5, h: 'Buku catatan merah itu ada. Dan kamu ada di halaman pertama.' },
   kurirFiktif: { t: 'butagih', e: 'curiga', l: 'gerbang', q: 'Kurir COD Rp500.000 itu kok belum datang ya... Kamu tahu sesuatu?', n: -6, r: { butagih: -1 }, h: 'Bu Tagih masih menunggu paket yang tidak pernah ada. Kecurigaannya tumbuh subur.' },
@@ -365,8 +369,8 @@ export const AKIBAT = {
     p: 0.55, w: { s: 55, e: 'senang', h: 'Siang terik, es batu laris! Modalmu kembali plus untung.' }, f: { s: 10, e: 'kaget', h: 'Es batunya mencair di jalan. Kembali Rp10.000 dan genangan air.' } },
   esBatuNekat: { t: 'pakirit', e: 'senang', l: 'warung', q: 'Es batu dari freezer rahasia laku keras!', s: 65, h: 'Untung besar tanpa bayar listrik. Bu Tagih bingung tagihannya naik.' },
   dodoTahuKasbon: { t: 'dodo', e: 'marah', l: 'warung', q: 'Kok aku punya kasbon di warung?! Aku bahkan nggak makan di sana!', n: -4, r: { dodo: -2 }, h: 'Dodo mengamuk ke pemilik warung. Namamu disebut berkali-kali.' },
-  bayarKasbon: { t: 'pakrt', e: 'sinis', l: 'warung', q: 'Hari 10. Warung menagih kasbon plus bunga pertemanan.', s: -30, h: 'Kasbon Rp30.000 dibayar. Bunga pertemanan ternyata bukan kiasan.' },
-  bayarKasbonDenda: { t: 'pakrt', e: 'sinis', l: 'warung', q: 'Hari 10. Kasbon plus denda nama Dodo ditagih.', s: -38, h: 'Kasbon plus denda Rp38.000. Mahal juga meminjam nama orang.' },
+  bayarKasbon: { t: 'pakrt', e: 'sinis', l: 'warung', q: 'Hari terakhir. Warung menagih kasbon plus bunga pertemanan.', s: -30, h: 'Kasbon Rp30.000 dibayar. Bunga pertemanan ternyata bukan kiasan.' },
+  bayarKasbonDenda: { t: 'pakrt', e: 'sinis', l: 'warung', q: 'Hari terakhir. Kasbon plus denda nama Dodo ditagih.', s: -38, h: 'Kasbon plus denda Rp38.000. Mahal juga meminjam nama orang.' },
   // Kenangan: muncul jika hubungan dengan tokoh sangat baik atau sangat buruk.
   ingatDodoBaik: { t: 'dodo', e: 'senang', l: 'dapur', q: 'Kamu sering baik sama aku. Nih, mi gorengku bagi dua!', k: 15, h: 'Dodo ingat semua kebaikanmu. Mi goreng dibagi dua, persahabatan utuh.' },
   ingatDodoBuruk: { t: 'dodo', e: 'curiga', l: 'dapur', q: 'Kulkas sekarang aku gembok. Kamu tahu kenapa.', k: -8, h: 'Dodo ingat semua ulahmu. Kulkas digembok, makananmu ikut terkunci.' },
@@ -377,6 +381,9 @@ export const AKIBAT = {
   ingatPakIritBaik: { t: 'pakirit', e: 'senang', l: 'dapur', q: 'Kamu teman hemat sejati. Ini sisa masakanku, masih hangat.', k: 14, h: 'Pak Irit berbagi. Ini kejadian lebih langka dari gerhana.' },
   ingatPakRTBaik: { t: 'pakrt', e: 'santai', l: 'kamar', q: 'Kamu baik pada kucing. Aku menangkap tikus untukmu. Sama-sama.', n: 3, h: 'Ada tikus di depan pintumu. Hadiah tulus. Kamu tidak berterima kasih.' },
 };
+
+export const KARTU = [...KARTU_DASAR, ...KARTU_BARU, ...KARTU_TAMBAHAN];
+export const AKIBAT = { ...AKIBAT_DASAR, ...AKIBAT_BARU };
 
 export const KENANGAN = [
   { id: 'ingatDodoBaik', hari: 7, tokoh: 'dodo', min: 4 },
@@ -402,6 +409,25 @@ export const HARI = [
   'Hari 8. Kamu sudah bisa membedakan rasa mi rebus dan mi rebus ulang.',
   'Hari 9. Gajian tinggal dua hari. Jangan bodoh sekarang.',
   'Hari 10. Malam terakhir. Bertahan, atau jadi legenda kos.',
+];
+
+// Kalimat hari untuk mode sulit "Akhir Bulan Kering" (14 hari).
+export const HARI_SULIT = [
+  null,
+  'Hari 1. Akhir Bulan Kering. Rp100.000 untuk 14 hari. Aku sudah menyiapkan bunga duka.',
+  'Hari 2. Kamu mulai menghitung butir nasi. Bagus, itu namanya bertahan hidup.',
+  'Hari 3. Dompetmu berbunyi saat dibuka. Itu bunyi angin.',
+  'Hari 4. Penghuni lain mulai melihatmu seperti saingan berburu makanan.',
+  'Hari 5. Masih hidup. Aku kecewa sekaligus kagum.',
+  'Hari 6. Mi instan sekarang dibagi tiga waktu makan.',
+  'Hari 7. Setengah jalan. Setengah perjalanan paling kering dalam sejarah kos.',
+  'Hari 8. Semua orang di kos ingat utangmu. Semua.',
+  'Hari 9. Kamu bermimpi tentang rendang. Itu gejala.',
+  'Hari 10. Biasanya ini hari terakhir. Hari ini bukan.',
+  'Hari 11. Empat hari lagi. Jangan menangis, air mata juga butuh tenaga.',
+  'Hari 12. Bu Tagih mulai menghitung siapa yang masih bertahan.',
+  'Hari 13. Satu hari lagi sebelum malam terakhir. Jaga dirimu.',
+  'Hari 14. Malam terakhir Akhir Bulan Kering. Bertahan, dan jadilah legenda abadi.',
 ];
 
 export const SAPAAN = [

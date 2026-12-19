@@ -1,5 +1,7 @@
 // Simulasi ribuan permainan untuk menyetel angka. Jalankan: node tools/simulasi.mjs
 import { mulai, langkah, pilih, jalankanAkibat, ATUR } from '../js/engine.js';
+import { KONDISI } from '../js/data.js';
+const MODE = process.argv[3] || 'ringkas';
 const N = +process.argv[2] || 5000;
 function util(st, ef) {
   if (!ef) return 0;
@@ -26,20 +28,39 @@ const POL = {
   selaluA: () => 'a', selaluB: () => 'b',
 };
 let r0 = 12345; const rr = () => { r0 = (r0 * 1103515245 + 12345) & 0x7fffffff; return r0 / 0x7fffffff; };
-for (const [nama, pol] of Object.entries(POL)) {
-  const akhir = {}; let menang = 0, saldo = 0, hariMati = 0, mati = 0, dur = 0;
-  for (let i = 0; i < N; i++) {
-    const st = mulai('sim' + nama + i, { tantangan: false });
-    let ev, n = 0;
+
+const JURUS_AWAL = ['mi', 'celengan', 'polos'];
+function jalan(nama, pol, opsi, n) {
+  const akhir = {}; let menang = 0, saldo = 0, dur = 0, tuntas = 0, langka = 0;
+  for (let i = 0; i < n; i++) {
+    const st = mulai('sim' + nama + JSON.stringify(opsi) + i, { ...opsi, jurus: JURUS_AWAL[i % 3] });
+    let ev, c = 0;
     while ((ev = langkah(st)).jenis !== 'akhir') {
-      if (ev.jenis === 'kartu') { pilih(st, ev.kartu, pol(st, ev.kartu, rr)); n++; }
-      else if (ev.jenis === 'akibat') { jalankanAkibat(st, ev.id); n++; }
+      if (ev.jenis === 'kartu') { pilih(st, ev.kartu, pol(st, ev.kartu, rr)); c++; }
+      else if (ev.jenis === 'akibat') { jalankanAkibat(st, ev.id); c++; }
     }
-    dur += n;
+    dur += c; tuntas += st.tuntas.length; langka += st.langka.length;
     const kk = st.akhir === 'diusir' ? 'diusir-' + st.sebab : st.akhir; akhir[kk] = (akhir[kk] || 0) + 1;
-    if (st.hariAkhir > ATUR.hari) { menang++; saldo += st.saldo; } else { mati++; hariMati += st.hariAkhir; }
+    if (st.hariAkhir > st.hariMaks) { menang++; saldo += st.saldo; }
   }
-  const pct = (x) => (100 * x / N).toFixed(1) + '%';
-  console.log(nama.padEnd(10), 'menang', pct(menang).padStart(6), '| saldo akhir rata2', (saldo / Math.max(1, menang)).toFixed(0) + 'k', '| mati rata2 hari', (hariMati / Math.max(1, mati)).toFixed(1), '| layar', (dur / N).toFixed(1));
-  console.log('           ', Object.entries(akhir).sort((a, b) => b[1] - a[1]).map(([k, v]) => k + ' ' + pct(v)).join(', '));
+  return { menang: menang / n, saldo: saldo / Math.max(1, menang), dur: dur / n, tuntas: tuntas / n, langka: langka / n, akhir };
+}
+const pct = (x) => (100 * x).toFixed(0) + '%';
+const UTAMA = ['acak', 'hati', 'cerdas', 'nekat', 'sukaNekat'];
+if (MODE === 'ringkas' || MODE === 'semua') {
+  for (const [label, opsi] of [['BEBAS', {}], ['SULIT', { sulit: true }]]) {
+    console.log('== ' + label);
+    for (const [nama, pol] of Object.entries(POL)) {
+      const r = jalan(nama, pol, opsi, N);
+      console.log(nama.padEnd(11), 'menang', pct(r.menang).padStart(4), '| saldo', r.saldo.toFixed(0) + 'k', '| layar', r.dur.toFixed(1), '| kisah tuntas', r.tuntas.toFixed(2), '| langka', r.langka.toFixed(2));
+      console.log('            ', Object.entries(r.akhir).sort((a, b) => b[1] - a[1]).map(([k, v]) => k + ' ' + pct(v / N)).join(', '));
+    }
+  }
+}
+if (MODE === 'kondisi' || MODE === 'semua') {
+  console.log('== HARIAN per kondisi (menang: acak / hati / sukaNekat)');
+  for (const k of KONDISI) {
+    const v = ['acak', 'hati', 'sukaNekat'].map((p) => pct(jalan(p, POL[p], { kondisi: k.id, mode: 'harian' }, N).menang).padStart(4));
+    console.log(k.nama.padEnd(26), v.join(' / '));
+  }
 }

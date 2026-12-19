@@ -44,8 +44,12 @@
     <div id="bannerTantang" class="banner-tantang" hidden></div>
     <div class="menu-tombol">
       <div id="infoStreak" class="info-streak"></div>
+      <div id="kondisiHari" class="kondisi-hari" hidden></div>
       <button id="tblHarian" class="btn utama">Tantangan Hari Ini</button>
-      <button id="tblBebas" class="btn">Main Bebas</button>
+      <div class="baris2">
+        <button id="tblBebas" class="btn">Main Bebas</button>
+      </div>
+      <button id="tblSulit" class="btn sulit">Akhir Bulan Kering</button>
       <button id="tblKoleksi" class="btn tipis">Koleksi Akhir <span id="jmlKoleksi"></span></button>
     </div>
     <div class="menu-sosmed">
@@ -61,6 +65,7 @@
         <div class="hud-hari"><b id="hudHari">Hari 1</b><span id="hudTitik" class="titik"></span></div>
         <button id="tblKeluar" class="ikon-btn kecil" aria-label="Menu">☰</button>
       </div>
+      <div class="hud-kondisi" id="hudKondisi"></div>
       <div class="hud-baris">
         <div class="hud-saldo"><small>Saldo</small><b id="hudSaldo">Rp150.000</b></div>
         <div class="hud-bar"><span>🍚 Kenyang</span><div class="bar"><i id="barKenyang"></i></div></div>
@@ -130,6 +135,7 @@
       </div>
       <div class="akhir-julukan">Julukanmu: <b id="akhirJulukan"></b></div>
       <div class="akhir-stat" id="akhirStat"></div>
+      <div class="akhir-lencana" id="akhirLencana" hidden></div>
       <div class="akhir-banding" id="akhirBanding" hidden></div>
       <div class="akhir-koleksi" id="akhirKoleksi"></div>
       <div class="akhir-tombol">
@@ -155,8 +161,26 @@
     <div class="koleksi-isi">
       <h2>Koleksi Akhir Cerita</h2>
       <p class="koleksi-sub" id="koleksiSub"></p>
+      <h3>Akhir cerita</h3>
       <div class="koleksi-grid" id="koleksiGrid"></div>
+      <h3>Lencana</h3>
+      <div class="lenc-grid" id="lencanaGrid"></div>
+      <h3>Jurus</h3>
+      <div class="lenc-grid" id="jurusGrid"></div>
       <button class="btn" id="tblTutupKoleksi">Kembali</button>
+    </div>
+  </section>
+
+  <!-- PILIH JURUS -->
+  <section id="layarJurus" class="layar overlay gulir">
+    <div class="jurus-isi">
+      <img src="aset/tokoh/pakrt-santai.webp" alt="" class="jurus-kucing">
+      <h2 id="jurusJudul">Pilih jurusmu</h2>
+      <div class="kondisi-hari" id="jurusKondisi" hidden></div>
+      <p class="jurus-sub">Satu jurus menemanimu sampai gajian. Pilih yang cocok dengan gayamu.</p>
+      <div class="jurus-list" id="jurusList"></div>
+      <p class="jurus-info" id="jurusInfo"></p>
+      <button class="btn tipis" id="tblBatalJurus">Kembali</button>
     </div>
   </section>
 

@@ -14,10 +14,26 @@ Tombol yang link-nya kosong otomatis disembunyikan.
 ## Setelah mengubah file
 Naikkan `VERSI` di `sw.js` (misal `kos-v1.0.1`) supaya pemain mendapat versi baru.
 
+## Menambah 5 kartu baru tiap minggu
+1. Buka `js/kartu-tambahan.js`.
+2. Salin contoh kartu di bagian atas file, tempel di dalam `KARTU_TAMBAHAN = [ ... ]`, lalu ganti isinya.
+3. Pakai `id` mulai 1001 dan jangan ada yang kembar.
+4. Naikkan `VERSI` di `sw.js`.
+
+Kartu baru otomatis ikut diacak di Main Bebas, Tantangan Hari Ini, dan Akhir Bulan Kering.
+
+## Mode
+- **Tantangan Hari Ini:** kartu sama untuk semua orang hari itu, plus satu kondisi harian yang mengubah aturan (16 kondisi, di `js/kartu-baru.js` bagian `KONDISI`).
+- **Main Bebas:** kartu acak, tanpa kondisi.
+- **Akhir Bulan Kering:** Rp100.000 untuk 14 hari. Terbuka setelah lolos sekali.
+- Di awal tiap permainan, pemain memilih 1 dari 3 jurus (`JURUS`). Jurus baru terbuka dari akhir cerita dan kisah yang dituntaskan.
+
 ## Isi
-- `js/data.js` : 40 kartu, akibat berantai, kenangan tokoh, 8 akhir cerita
+- `js/data.js` : 40 kartu dasar, akibat berantai, kenangan tokoh, 8 akhir cerita
+- `js/kartu-baru.js` : 5 kisah berantai (22 kartu), 10 kartu langka, 8 kartu biasa, kondisi harian, jurus
+- `js/kartu-tambahan.js` : kartu mingguan dari episode baru
 - `js/engine.js` : aturan game (dipakai juga oleh simulasi)
 - `tools/simulasi.mjs` : simulasi ribuan permainan, jalankan `node tools/simulasi.mjs 5000`
 
 ## Event GA4
-`run_start` (mode), `run_end` (ending, day, menang, mode), `share` (jenis, cara, ending), `challenge_open`, `klik_akun`, `klik_episode`, `klik_produk`.
+`run_start` (mode, kondisi, jurus, sulit), `run_end` (ending, day, menang, mode, kondisi, jurus, sulit), `share` (jenis, cara, ending), `challenge_open`, `klik_akun`, `klik_episode`, `klik_produk`.

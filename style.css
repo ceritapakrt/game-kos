@@ -183,3 +183,33 @@ button { font-family: inherit; }
   .judul h1 { font-size: 38px; } .menu-kucing { width: 34%; }
 }
 .promo-produk { display: block; margin-top: 16px; background: var(--oranye2); color: var(--coklat); font-weight: 900; text-decoration: none; padding: 13px 14px; border-radius: 14px; box-shadow: 0 4px 0 rgba(0,0,0,.25); }
+
+/* v1.1 */
+.hud-kondisi { font-size: 12px; font-weight: 800; color: var(--oranye2); text-shadow: 0 1px 3px rgba(0,0,0,.8); min-height: 0; margin-top: 2px; }
+.hud-kondisi:empty { display: none; }
+.titik.rapat { gap: 2px; } .titik.rapat i { width: 7px; height: 7px; }
+.kondisi-hari { background: rgba(255,246,229,.95); color: var(--coklat); border-radius: 14px; padding: 9px 12px; text-align: left; border-left: 6px solid var(--oranye); }
+.kondisi-hari b { display: block; font-size: 14px; } .kondisi-hari small { font-size: 12px; line-height: 1.3; display: block; margin-top: 2px; }
+.btn.sulit { background: linear-gradient(135deg, #8a5a2b, #5a3418); color: #ffe3b8; }
+.btn:disabled { opacity: .55; filter: grayscale(.6); pointer-events: none; }
+.panel.langka { background: linear-gradient(160deg, #fff8dc, #ffe7a3); box-shadow: 0 0 0 4px #e0b23a, 0 0 22px rgba(255,200,60,.75), 0 8px 24px rgba(0,0,0,.35); }
+.panel-tag.emas { background: linear-gradient(90deg, #c8921f, #f2c94c, #c8921f); color: #3b2500; }
+.bersambung { background: #ede0ff; color: #5b2c99; } .bersambung.tuntas { background: #fff1c2; color: #8a5a00; }
+.akhir-lencana { background: rgba(242,140,40,.2); border: 2px solid var(--oranye); border-radius: 14px; padding: 10px; margin: 8px 0; text-align: left; font-size: 14px; display: grid; gap: 4px; }
+.koleksi-isi h3 { margin: 10px 0 0; text-align: left; font-size: 16px; color: var(--oranye2); }
+.lenc-grid { display: grid; gap: 8px; }
+.lenc { display: flex; gap: 10px; align-items: center; text-align: left; background: rgba(255,246,229,.08); border-radius: 12px; padding: 9px 11px; }
+.lenc span { font-size: 24px; width: 32px; text-align: center; }
+.lenc b { display: block; font-size: 14px; } .lenc small { font-size: 12px; opacity: .8; }
+.lenc.dapat { background: rgba(242,140,40,.2); }
+.lenc.kunci { opacity: .6; }
+#layarJurus { z-index: 25; }
+.jurus-isi { padding: max(18px, env(safe-area-inset-top)) 18px 24px; color: var(--krem); text-align: center; display: flex; flex-direction: column; gap: 10px; }
+.jurus-kucing { width: 110px; align-self: center; }
+.jurus-isi h2 { margin: 0; color: #fff; }
+.jurus-sub, .jurus-info { margin: 0; font-size: 13px; opacity: .8; }
+.jurus-list { display: grid; gap: 10px; }
+.jurus { display: grid; grid-template-columns: 48px 1fr; grid-template-rows: auto auto; text-align: left; align-items: center; gap: 0 10px; border: 0; border-radius: 16px; padding: 12px 14px; background: var(--krem); color: var(--coklat); box-shadow: 0 4px 0 rgba(0,0,0,.25); cursor: pointer; font-family: inherit; }
+.jurus:active { transform: translateY(3px); box-shadow: 0 1px 0 rgba(0,0,0,.25); }
+.jurus-ikon { grid-row: span 2; font-size: 32px; text-align: center; }
+.jurus b { font-size: 16px; } .jurus small { font-size: 13px; color: var(--coklat2); }

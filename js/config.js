@@ -20,7 +20,7 @@ export const CONFIG = {
     teks: 'Mau jurus hemat beneran? Coba Tantangan Hemat 30 Hari',
   },
   // ID pengukuran Google Analytics 4 (contoh 'G-ABC123XYZ'). Kosong = tidak ada yang dimuat.
-  ga4: '',
+  ga4: 'G-61YCQXQT6C',
   situs: 'https://kos.littlefindsbylia.my.id',
   handle: '@littlefindsbylia',
 };

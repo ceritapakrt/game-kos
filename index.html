@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<title>Kos Tanggal Tua: Bertahan Sampai Gajian</title>
+<meta name="description" content="Game anak kos dari serial Cerita Pak RT. Bertahan 10 hari sampai gajian, kumpulkan 8 akhir cerita, tantang temanmu. Untuk 13 tahun ke atas.">
+<meta name="theme-color" content="#1d1424">
+<meta property="og:title" content="Kos Tanggal Tua: Bertahan Sampai Gajian">
+<meta property="og:description" content="Bisa bertahan 10 hari sampai gajian? Game dari serial Cerita Pak RT.">
+<meta property="og:image" content="ikon/og.png">
+<meta property="og:type" content="website">
+<meta name="rating" content="13+">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="ikon/icon-192.png">
+<link rel="apple-touch-icon" href="ikon/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <div id="latar"><img id="latarImg" alt=""><img id="latarImg2" alt=""></div>
+
+  <!-- MEMUAT -->
+  <section id="layarMuat" class="layar aktif">
+    <img class="muat-kucing" src="aset/tokoh/pakrt-santai.webp" alt="">
+    <div class="muat-teks">Pak RT sedang membuka gerbang kos...</div>
+    <div class="muat-bar"><i id="muatIsi"></i></div>
+  </section>
+
+  <!-- MENU -->
+  <section id="layarMenu" class="layar">
+    <div class="menu-atas">
+      <span class="lencana13">13+ <small>untuk 13 tahun ke atas</small></span>
+      <button id="tblSuara" class="ikon-btn" aria-label="Suara">🔊</button>
+    </div>
+    <div class="judul">
+      <div class="judul-kecil">Dari serial Cerita Pak RT</div>
+      <h1>KOS<br>TANGGAL TUA</h1>
+      <div class="judul-sub">Bertahan Sampai Gajian</div>
+    </div>
+    <img class="menu-kucing" src="aset/tokoh/pakrt-santai.webp" alt="Pak RT, kucing oranye">
+    <div id="bannerTantang" class="banner-tantang" hidden></div>
+    <div class="menu-tombol">
+      <div id="infoStreak" class="info-streak"></div>
+      <button id="tblHarian" class="btn utama">Tantangan Hari Ini</button>
+      <button id="tblBebas" class="btn">Main Bebas</button>
+      <button id="tblKoleksi" class="btn tipis">Koleksi Akhir <span id="jmlKoleksi"></span></button>
+    </div>
+    <div class="menu-sosmed">
+      <div class="sosmed-label">Ikuti Cerita Pak RT</div>
+      <div class="sosmed-ikon" id="sosmedMenu"></div>
+    </div>
+  </section>
+
+  <!-- GAME -->
+  <section id="layarGame" class="layar">
+    <header class="hud">
+      <div class="hud-baris">
+        <div class="hud-hari"><b id="hudHari">Hari 1</b><span id="hudTitik" class="titik"></span></div>
+        <button id="tblKeluar" class="ikon-btn kecil" aria-label="Menu">☰</button>
+      </div>
+      <div class="hud-baris">
+        <div class="hud-saldo"><small>Saldo</small><b id="hudSaldo">Rp150.000</b></div>
+        <div class="hud-bar"><span>🍚 Kenyang</span><div class="bar"><i id="barKenyang"></i></div></div>
+        <div class="hud-bar"><span>⭐ Nama Baik</span><div class="bar"><i id="barNama"></i></div></div>
+      </div>
+    </header>
+
+    <div id="panggung" class="panggung">
+      <div id="kartu" class="kartu">
+        <img id="tokohImg" class="tokoh" alt="">
+        <div class="stempel kiri" id="stempelA">A</div>
+        <div class="stempel kanan" id="stempelB">B</div>
+        <div class="stempel atas" id="stempelX">NEKAT!</div>
+        <div id="panel" class="panel">
+          <div class="panel-tag" id="panelTag"></div>
+          <div class="panel-nama" id="panelNama"></div>
+          <div class="panel-teks" id="panelTeks"></div>
+          <div class="panel-hasil" id="panelHasil" hidden>
+            <img class="kucing-kecil" id="kucingKecil" alt="">
+            <div>
+              <div class="hasil-badge" id="hasilBadge"></div>
+              <div class="hasil-teks" id="hasilTeks"></div>
+            </div>
+          </div>
+          <div class="delta" id="delta"></div>
+          <a id="promoYT" class="promo-yt" target="_blank" rel="noopener" hidden></a>
+        </div>
+      </div>
+    </div>
+
+    <div class="pilihan" id="pilihan">
+      <button class="btn nekat" id="pilX" data-k="x"><span class="arah">▲</span> <span class="lbl"></span></button>
+      <div class="pilihan-ab">
+        <button class="btn pil" id="pilA" data-k="a"><span class="arah">◀</span> <span class="lbl"></span></button>
+        <button class="btn pil" id="pilB" data-k="b"><span class="lbl"></span> <span class="arah">▶</span></button>
+      </div>
+      <div class="petunjuk-geser">Geser kartu: kiri / kanan / atas</div>
+    </div>
+    <div class="lanjut" id="lanjutBox" hidden>
+      <button class="btn utama" id="tblLanjut">Lanjut ▶</button>
+    </div>
+  </section>
+
+  <!-- PERGANTIAN HARI / SAPAAN -->
+  <section id="layarHari" class="layar overlay">
+    <div class="hari-isi">
+      <div class="hari-besar" id="hariBesar">HARI 1</div>
+      <div class="hari-susut" id="hariSusut"></div>
+      <div class="gelembung">
+        <img src="aset/tokoh/pakrt-santai.webp" alt="" class="gelembung-kucing" id="hariKucing">
+        <p id="hariTeks"></p>
+      </div>
+      <div class="ketuk">ketuk untuk lanjut</div>
+    </div>
+  </section>
+
+  <!-- AKHIR -->
+  <section id="layarAkhir" class="layar overlay gulir">
+    <div class="akhir-isi">
+      <div class="akhir-badge" id="akhirBadge">AKHIR CERITA</div>
+      <div class="akhir-baru" id="akhirBaru" hidden>Akhir baru terbuka!</div>
+      <h2 id="akhirJudul"></h2>
+      <img id="akhirTokoh" class="akhir-tokoh" alt="">
+      <div class="gelembung">
+        <img src="aset/tokoh/pakrt-sinis.webp" alt="" class="gelembung-kucing">
+        <p id="akhirTeks"></p>
+      </div>
+      <div class="akhir-julukan">Julukanmu: <b id="akhirJulukan"></b></div>
+      <div class="akhir-stat" id="akhirStat"></div>
+      <div class="akhir-banding" id="akhirBanding" hidden></div>
+      <div class="akhir-koleksi" id="akhirKoleksi"></div>
+      <div class="akhir-tombol">
+        <button class="btn utama" id="tblBagikan">Bagikan Kartu Hasil</button>
+        <button class="btn" id="tblTantang">Tantang Teman</button>
+        <div class="baris2">
+          <button class="btn tipis" id="tblUlang">Main Lagi</button>
+          <button class="btn tipis" id="tblKeMenu">Menu</button>
+        </div>
+      </div>
+      <div class="akhir-ikuti">
+        <div class="ikuti-judul">Suka Pak RT dan anak kos?</div>
+        <div class="ikuti-sub">Ceritanya ada tiap pagi di serial Cerita Pak RT.</div>
+        <div class="ikuti-list" id="ikutiList"></div>
+      </div>
+      <div class="kaki">Untuk 13 tahun ke atas · Tidak ada judi, tidak ada iklan.</div>
+    </div>
+  </section>
+
+  <!-- KOLEKSI -->
+  <section id="layarKoleksi" class="layar overlay gulir">
+    <div class="koleksi-isi">
+      <h2>Koleksi Akhir Cerita</h2>
+      <p class="koleksi-sub" id="koleksiSub"></p>
+      <div class="koleksi-grid" id="koleksiGrid"></div>
+      <button class="btn" id="tblTutupKoleksi">Kembali</button>
+    </div>
+  </section>
+
+  <div id="toast" class="toast" hidden></div>
+</div>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

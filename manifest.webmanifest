@@ -1,0 +1,19 @@
+{
+  "name": "Kos Tanggal Tua: Bertahan Sampai Gajian",
+  "short_name": "Kos Tanggal Tua",
+  "description": "Game anak kos dari serial Cerita Pak RT. Bertahan 10 hari sampai gajian. Untuk 13 tahun ke atas.",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#1d1424",
+  "theme_color": "#1d1424",
+  "lang": "id",
+  "categories": ["games", "entertainment"],
+  "icons": [
+    { "src": "ikon/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "ikon/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "ikon/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

@@ -351,7 +351,11 @@ $('tblTantang').onclick = async () => {
 };
 $('tblUlang').onclick = () => { bunyi('tap'); mulaiMain(st.mode === 'teman' ? 'teman' : st.mode); };
 $('tblKeMenu').onclick = () => { bunyi('tap'); menu(); };
-$('tblKeluar').onclick = () => { if (confirm('Keluar ke menu? Permainan ini tidak disimpan.')) menu(); };
+let keluarSiap = 0;
+$('tblKeluar').onclick = () => {
+  if (Date.now() - keluarSiap < 2500) { keluarSiap = 0; menu(); return; }
+  keluarSiap = Date.now(); toast('Ketuk sekali lagi untuk keluar. Permainan ini tidak disimpan.', 2500);
+};
 
 // ---------- Koleksi ----------
 function tampilKoleksi() {

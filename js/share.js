@@ -68,7 +68,7 @@ export async function buatKartuHasil(h) {
   c.fillStyle = '#FFB547'; c.font = `700 36px ${FONT}`;
   c.fillText(CONFIG.situs.replace(/^https?:\/\//, ''), 240, 1797);
   c.fillStyle = 'rgba(255,246,229,.8)'; c.font = `600 32px ${FONT}`;
-  c.fillText(`${CONFIG.handle} · Cerita Pak RT`, 240, 1847);
+  c.fillText(`YouTube @kostanggaltua · IG ${CONFIG.handle}`, 240, 1847);
   return cv;
 }
 

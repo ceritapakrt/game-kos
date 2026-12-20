@@ -31,7 +31,7 @@ const IKON = {
 };
 const KELAS = { instagram: 'ig', tiktok: 'tt', youtube: 'yt', facebook: 'fb' };
 const ikuti = () => Object.entries(CONFIG.akun || {}).filter(([, u]) => u)
-  .map(([k, u]) => `<a class="${KELAS[k]}" href="${esc(u)}" target="_blank" rel="noopener" data-akun="${k}">${IKON[k] || ''} ${k === 'youtube' || k === 'facebook' ? 'Cerita Pak RT' : 'Ikuti'}</a>`).join('');
+  .map(([k, u]) => `<a class="${KELAS[k]}" href="${esc(u)}" target="_blank" rel="noopener" data-akun="${k}">${IKON[k] || ''} ${k === 'youtube' ? 'Kos Tanggal Tua' : k === 'facebook' ? 'Cerita Pak RT' : 'Ikuti'}</a>`).join('');
 document.addEventListener('click', (e) => {
   const a = e.target.closest('[data-akun]'); if (a) ga('klik_akun', { akun: a.dataset.akun });
   const g = e.target.closest('[data-game]'); if (g) ga('klik_main_game', { dari: g.dataset.game });
@@ -141,7 +141,7 @@ function htmlMuka(i) {
       <img class="kucing" src="../aset/tokoh/pakrt-santai.webp" alt="">
       ${berikut ? `<div class="berikut">Berikutnya: ${esc(labelEp(berikut))}<br><b>${esc(berikut.judul || '')}</b></div>
         <button class="btn utama" data-aksi="berikut">Baca episode berikutnya ▶</button>`
-        : '<div class="berikut">Episode baru menyusul. Ikuti Cerita Pak RT supaya tidak ketinggalan.</div>'}
+        : '<div class="berikut">Episode baru menyusul. Ikuti Kos Tanggal Tua supaya tidak ketinggalan.</div>'}
       <a class="btn" href="../" data-game="tamat">🎮 Main game: Bertahan Sampai Gajian</a>
       <div class="ikuti-list">${ikuti()}</div>
       <div style="display:flex;gap:8px;width:100%;max-width:330px">

@@ -3,7 +3,7 @@ export const CONFIG = {
   akun: {
     instagram: 'https://www.instagram.com/littlefindsbylia',
     tiktok: 'https://www.tiktok.com/@littlefindsbyliaa',
-    youtube: 'https://www.youtube.com/@littlefindsbylia', // kanal YouTube "Cerita Pak RT"
+    youtube: 'https://www.youtube.com/@kostanggaltua', // kanal YouTube "Kos Tanggal Tua"
     facebook: 'https://www.facebook.com/ceritapakrt', // Halaman Facebook "Cerita Pak RT"
   },
   // Link video YouTube per tema kartu. Kosong = memakai link kanal YouTube di atas.

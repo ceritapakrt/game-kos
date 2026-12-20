@@ -44,7 +44,7 @@ const akunAda = () => Object.entries(CONFIG.akun).filter(([, u]) => u);
 
 function isiSosmed() {
   $('sosmedMenu').innerHTML = akunAda().map(([k, u]) => `<a href="${u}" target="_blank" rel="noopener" aria-label="${NAMA_AKUN[k]}" data-akun="${k}">${IKON[k]}</a>`).join('');
-  $('ikutiList').innerHTML = akunAda().map(([k, u]) => `<a class="${KELAS_AKUN[k]}" href="${u}" target="_blank" rel="noopener" data-akun="${k}">${IKON[k]} ${k === 'youtube' || k === 'facebook' ? 'Cerita Pak RT' : 'Ikuti'}</a>`).join('');
+  $('ikutiList').innerHTML = akunAda().map(([k, u]) => `<a class="${KELAS_AKUN[k]}" href="${u}" target="_blank" rel="noopener" data-akun="${k}">${IKON[k]} ${k === 'youtube' ? 'Kos Tanggal Tua' : k === 'facebook' ? 'Cerita Pak RT' : 'Ikuti'}</a>`).join('');
   document.querySelectorAll('[data-akun]').forEach((a) => a.addEventListener('click', () => ga('klik_akun', { akun: a.dataset.akun })));
 }
 

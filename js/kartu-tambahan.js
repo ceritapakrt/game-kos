@@ -1,4 +1,4 @@
-// KARTU MINGGUAN dari episode Cerita Pak RT terbaru.
+// KARTU MINGGUAN dari episode Kos Tanggal Tua terbaru.
 // Tambahkan kartu baru di dalam daftar di bawah. Pakai id mulai 1001, 1002, dst (tidak boleh kembar).
 // Setelah menambah kartu: naikkan VERSI di sw.js supaya HP pemain mendapat kartu baru.
 //

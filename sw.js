@@ -1,6 +1,6 @@
 // Service worker: game tetap bisa dimainkan offline setelah dibuka sekali.
 // Naikkan VERSI setiap kali ada perubahan file supaya pemain mendapat versi baru.
-const VERSI = 'kos-v1.3.0';
+const VERSI = 'kos-v1.4.0';
 const FILE = [
   './',
   'index.html',
@@ -17,6 +17,7 @@ const FILE = [
   'js/musik.js',
   'js/cerita.js',
   'js/share.js',
+  'js/kode.js',
   'aset/latar/dapur.webp',
   'aset/latar/gerbang.webp',
   'aset/latar/jemuran.webp',

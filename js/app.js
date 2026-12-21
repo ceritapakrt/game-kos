@@ -5,6 +5,7 @@ import { siapkan, bunyi, getar, setSuara, suaraNyala } from './audio.js';
 import { mainkan, stinger, berhenti as berhentiMusik } from './musik.js';
 import { buatCerita, teksCerita } from './cerita.js';
 import { buatKartuHasil, buatKartuCerita, bagikanGambar, bagikanTautan, rupiah } from './share.js';
+import { KODE_SHORT, WARGA_KARTU, dataKode } from './kode.js';
 
 const $ = (id) => document.getElementById(id);
 const tunggu = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -14,11 +15,22 @@ const KUNCI = 'kosTanggalTua.v1';
 let simpanLama = {};
 try { simpanLama = JSON.parse(localStorage.getItem(KUNCI) || '{}') || {}; } catch (e) { simpanLama = {}; }
 const AWAL = () => ({ koleksi: {}, streak: 0, hariTerakhir: '', terbaik: {}, main: 0, suara: true, sapaan: false, lencana: {}, langkaLihat: [], kondisiLolos: [], pernahLolos: false,
-  terlihat: [], kodeDipakai: [], tiketEmas: 0, ingat: {}, namaPemain: '', namaDitanya: false });
+  terlihat: [], kodeDipakai: [], tiketEmas: 0, antreEmas: [], album: {}, ingat: {}, namaPemain: '', namaDitanya: false });
 const simpan = Object.assign(AWAL(), simpanLama);
 // Simpanan v1.0 tetap terbaca: siapa pun yang pernah dapat akhir menang dianggap pernah lolos.
 if (!simpan.pernahLolos && Object.keys(simpan.koleksi).some((id) => AKHIR[id] && AKHIR[id].menang)) simpan.pernahLolos = true;
-const tulis = () => { try { localStorage.setItem(KUNCI, JSON.stringify(simpan)); } catch (e) { /* penuh */ } };
+// v1.4: tiket Kartu Emas sekarang antrean kode (tiap kode punya Kartu Emas sendiri). Simpanan lama: tiketEmas = jumlah
+// tiket dari AMPLOP. Pemain lama yang sudah memakai AMPLOP dan kartunya sudah keluar mendapat kartu warga Bu Tagih.
+if (!Array.isArray(simpan.antreEmas)) simpan.antreEmas = [];
+if (!simpan.album || typeof simpan.album !== 'object') simpan.album = {};
+if (!simpan.antreEmas.length && simpan.tiketEmas > 0) simpan.antreEmas = Array(simpan.tiketEmas).fill('AMPLOP');
+if (simpan.kodeDipakai.includes('AMPLOP') && !simpan.antreEmas.includes('AMPLOP') && !simpan.album.butagih) simpan.album.butagih = 'lama';
+const tiketEmas = () => simpan.antreEmas.length;
+const tulis = () => { simpan.tiketEmas = simpan.antreEmas.length; try { localStorage.setItem(KUNCI, JSON.stringify(simpan)); } catch (e) { /* penuh */ } };
+// Album Warga
+const ALBUM_TOTAL = KODE_SHORT.length;
+const albumPunya = () => KODE_SHORT.map((x) => x.warga.id).filter((id) => simpan.album[id]);
+const albumPenuh = () => albumPunya().length >= ALBUM_TOTAL;
 setSuara(simpan.suara);
 
 // Tanggal Asia/Makassar (UTC+8) untuk tantangan harian & streak
@@ -104,6 +116,7 @@ const LENCANA = [
   { id: 'lengkap', ikon: '👑', nama: 'Legenda Kos', ket: 'Kumpulkan 8 akhir cerita utama.' },
   { id: 'emas', ikon: '🌟', nama: 'Restu Pak RT', ket: 'Dapatkan akhir rahasia Penghuni Legendaris.' },
   { id: 'pertapa', ikon: '🧘', nama: 'Ilmu Perut Kosong', ket: 'Temukan akhir rahasia Pertapa Tanggal Tua.' },
+  { id: 'kolektor', ikon: '📒', nama: 'Kolektor Warga', ket: 'Lengkapi Album Warga lalu bertahan sampai gajian.' },
 ];
 const jurusTerbuka = (j) => !j.buka || (j.buka.startsWith('lencana:') ? simpan.lencana['busur:' + j.buka.slice(8)] : simpan.koleksi[j.buka]);
 const daftarJurusTerbuka = () => JURUS.filter(jurusTerbuka);
@@ -158,7 +171,8 @@ function pilihJurus(mode) {
   const ns = nasibById(nasibPilihan);
   $('jurusNasib').hidden = !ns;
   if (ns) $('jurusNasib').textContent = `${ns.ikon} Nasibmu: ${ns.nama}. ${ns.ket}`;
-  $('jurusEmas').hidden = !(pakaiRoda(mode) && simpan.tiketEmas > 0);
+  $('jurusEmas').hidden = !(pakaiRoda(mode) && tiketEmas() > 0);
+  if (tiketEmas() > 0) { const d = dataKode(simpan.antreEmas[0]), k = d && KARTU.find((x) => x.id === d.kartu); $('jurusEmas').innerHTML = `✨ <b>Kartu Emas${k ? ` "${esc(namaEmas(k))}"` : ' Pak RT'}</b> ikut di permainan ini. Kartu warga ${d ? esc(d.warga.nama) : ''} masuk Album Warga saat kartunya keluar. Terima bantuannya dan bertahan sampai gajian untuk membuka akhir rahasia.`; }
   $('jurusList').innerHTML = acak.map((j) => `<button class="jurus" data-j="${j.id}"><span class="jurus-ikon">${j.ikon}</span><b>${j.nama}</b><small>${j.ket}</small></button>`).join('');
   $('jurusInfo').textContent = `${terbuka.length} dari ${JURUS.length} jurus terbuka. Jurus baru terbuka dari akhir cerita dan kisah yang kamu tuntaskan.`;
   $('jurusList').querySelectorAll('.jurus').forEach((b) => (b.onclick = () => { bunyi('tap'); tutupOverlay('layarJurus'); mulaiRun(mode, b.dataset.j, nasibPilihan); }));
@@ -262,15 +276,18 @@ function mulaiRun(mode, jurusId, nasibId) {
   const kd = infoKondisi(mode);
   const bebasan = pakaiRoda(mode);
   const tanggal = mode === 'harian' ? tanggalWITA() : mode === 'teman' ? (tantanganTeman.tanggal || '') : tanggalLokal();
-  const emas = bebasan && simpan.tiketEmas > 0;
-  if (emas) { simpan.tiketEmas--; tulis(); }
+  const emasKode = bebasan && tiketEmas() > 0 ? simpan.antreEmas.shift() : null, emasData = emasKode ? dataKode(emasKode) : null;
+  const emas = emasKode ? (emasData ? emasData.kartu : 900) : false;
+  if (emasKode) tulis();
   const memori = bebasan ? ambilIngatan() : null;
   st = mulai(seed, { mode, tantangan: mode === 'teman', sulit, kondisi: kd && kd.id, jurus: jurusId, nasib: bebasan ? nasibId : null, tanggal,
-    hindari: bebasan ? hindariKartu() : null, emas, memori, dek: mode === 'teman' ? tantanganTeman.dek : null });
+    hindari: bebasan ? hindariKartu() : null, emas, memori, dek: mode === 'teman' ? tantanganTeman.dek : null,
+    albumPunya: albumPunya(), albumTotal: ALBUM_TOTAL, kolektor: bebasan && albumPenuh() && !simpan.koleksi.kolektor });
+  st.emasKode = emasKode;
   st.dilihat = [];
   mainTerakhir = { mode, jurus: jurusId, nasib: nasibId };
   saldoTampil = st.saldo;
-  ga('run_start', { mode, kondisi: st.kondisi || '', jurus: jurusId, sulit, nasib: st.nasib || '', emas, memori: memori || '' });
+  ga('run_start', { mode, kondisi: st.kondisi || '', jurus: jurusId, sulit, nasib: st.nasib || '', emas: !!emas, kode_emas: emasKode || '', memori: memori || '' });
   aturHudKondisi();
   tampil('layarGame'); hud(st, false);
   mainkan('santai');
@@ -284,6 +301,12 @@ function aturHudKondisi() {
   $('hudKondisi').textContent = [kd ? `${kd.ikon} ${kd.nama}` : st.sulit ? '🏜️ Akhir Bulan Kering' : '', ns ? `${ns.ikon} ${ns.nama}` : '', st.tanggalTua ? `${TANGGAL_TUA.ikon} ${TANGGAL_TUA.nama}` : '', jr ? `${jr.ikon} ${jr.nama}` : ''].filter(Boolean).join(' · ');
 }
 
+// Kartu Emas di dek yang belum sempat keluar (tumbang lebih dulu / ronde ditinggal): kodenya dikembalikan ke antrean.
+function emasBelumKeluar(s2) {
+  const id = s2.dek.find((x) => x >= 900 && x < 1000); if (id == null || s2.log.some((e) => e.id === id)) return null;
+  return s2.emasKode || (KODE_SHORT.find((x) => x.kartu === id) || {}).kode || 'AMPLOP';
+}
+const namaEmas = (k) => k.id === 900 ? 'Pak RT Turun Tangan' : (k.judulEmas || ({ 901: 'Pak Parkir Muncul Tiba-tiba', 902: 'Layar Tancap Sabtu Malam', 903: 'Kerupuk Mbah Kapan', 904: 'Senter Pak Hansip', 905: 'Jalan Satu Arah' }[k.id] || 'Kartu Emas'));
 // ---------- Ronde tersimpan otomatis ----------
 // Seluruh keadaan permainan berupa data biasa, jadi bisa disimpan utuh setelah tiap langkah.
 const KUNCI_RUN = 'kosTanggalTua.run';
@@ -303,7 +326,7 @@ const hapusRun = () => { try { localStorage.removeItem(KUNCI_RUN); } catch (e) {
 // Ronde lama ditinggal untuk ronde baru: Kartu Emas yang belum muncul dikembalikan.
 function buangRun() {
   const r = bacaRun();
-  if (r && r.st.dek.includes(900) && !r.st.log.some((e) => e.id === 900)) { simpan.tiketEmas = (simpan.tiketEmas || 0) + 1; tulis(); }
+  if (r) { const kb = emasBelumKeluar(r.st); if (kb) { simpan.antreEmas.unshift(kb); tulis(); } }
   hapusRun();
 }
 function lanjutkanRun() {
@@ -490,6 +513,12 @@ function putuskan(kunci) {
   const kartu = kartuKini;
   setTimeout(() => {
     const h = pilih(st, kartu, kunci);
+    if (kartu.emas && WARGA_KARTU[kartu.id] && !simpan.album[WARGA_KARTU[kartu.id]]) {
+      const w = KODE_SHORT.find((x) => x.warga.id === WARGA_KARTU[kartu.id]).warga;
+      simpan.album[w.id] = tanggalWITA(); tulis();
+      setTimeout(() => toast(`${w.ikon} Kartu warga ${w.nama} masuk Album Warga (${albumPunya().length}/${ALBUM_TOTAL})`, 3200), 700);
+      ga('album_warga', { warga: w.id, jumlah: albumPunya().length });
+    }
     tampilHasil(h, kartu);
   }, 300);
 }
@@ -553,6 +582,7 @@ function catatLencana() {
   if (URUTAN_DASAR.every((id) => simpan.koleksi[id])) beri('lengkap');
   if (st.akhir === 'legendaris') beri('emas');
   if (st.akhir === 'pertapa') beri('pertapa');
+  if (st.akhir === 'kolektor') beri('kolektor');
   return baru.filter(Boolean);
 }
 
@@ -569,8 +599,8 @@ function tampilAkhir() {
   catatTerlihat();
   catatIngatan();
   // Kartu Emas yang belum sempat muncul (tumbang lebih dulu) dikembalikan.
-  const emasBalik = st.dek.includes(900) && !st.log.some((e) => e.id === 900);
-  if (emasBalik) simpan.tiketEmas = (simpan.tiketEmas || 0) + 1;
+  const emasBalik = emasBelumKeluar(st);
+  if (emasBalik) simpan.antreEmas.unshift(emasBalik);
   tulis();
   cerita = buatCerita(st, simpan.namaPemain);
   ga('run_end', { ending: st.akhir, day: Math.min(st.hariAkhir, st.hariMaks), menang, mode: st.mode, kondisi: st.kondisi || '', jurus: st.jurus || '', sulit: st.sulit });
@@ -617,7 +647,9 @@ function tampilAkhir() {
   const lb = $('akhirLencana');
   const baris = [...baruLencana.map((l) => `<div>${l.ikon} Lencana baru: <b>${l.nama}</b></div>`), ...jurusBaru.map((j) => `<div>${j.ikon} Jurus baru terbuka: <b>${j.nama}</b></div>`)];
   if (st.sulit === false && menang && baruLencana.some((l) => l.id === 'lolos')) baris.push('<div>🏜️ Mode <b>Akhir Bulan Kering</b> terbuka!</div>');
-  if (emasBalik) baris.push('<div>✨ Kartu Emas Pak RT belum sempat muncul, jadi <b>masih tersimpan</b> untuk permainan berikutnya.</div>');
+  if (emasBalik) baris.push('<div>✨ Kartu Emas belum sempat muncul, jadi <b>masih tersimpan</b> untuk permainan berikutnya.</div>');
+  if (st.wargaBaru) { const w = KODE_SHORT.find((x) => x.warga.id === st.wargaBaru).warga; baris.push(`<div>${w.ikon} Kartu warga baru: <b>${esc(w.nama)}</b> · Album Warga ${albumPunya().length}/${ALBUM_TOTAL}</div>`); }
+  if (albumPenuh() && !simpan.koleksi.kolektor && st.akhir !== 'kolektor') baris.push('<div>📒 Album Warga lengkap! Bertahan sampai gajian di Main Bebas untuk membuka akhir rahasia.</div>');
   lb.innerHTML = baris.join(''); lb.hidden = !baris.length;
   const bd = $('akhirBanding');
   if (st.mode === 'teman' && tantanganTeman) {
@@ -671,7 +703,8 @@ $('tblBagikan').onclick = async () => {
   const a = AKHIR[st.akhir];
   try {
     const cv = await buatKartuHasil({ pemain: simpan.namaPemain, latar: a.l, tokoh: `${a.t}-${a.e}`, judul: a.judul, julukan: julukan(st), menang: !!a.menang, emas: !!a.emas, hari: st.hariAkhir, hariMaks: st.hariMaks, saldo: st.saldo, kenyang: st.kenyang, nama: st.nama,
-      label: a.emas ? '🔑 Dibuka dengan Kode Rahasia Pak RT' : st.sulit ? '🏜️ Mode Akhir Bulan Kering' : st.kondisi ? `${kondisiById(st.kondisi).ikon} Kondisi hari ini: ${kondisiById(st.kondisi).nama}` : '' });
+      album: `Album Warga ${albumPunya().length}/${ALBUM_TOTAL}`,
+      label: st.akhir === 'kolektor' ? '📒 Album Warga lengkap' : a.emas ? '🔑 Dibuka dengan Kode Rahasia Pak RT' : st.sulit ? '🏜️ Mode Akhir Bulan Kering' : st.kondisi ? `${kondisiById(st.kondisi).ikon} Kondisi hari ini: ${kondisiById(st.kondisi).nama}` : '' });
     const hasil = await bagikanGambar(cv, teksAjak(), tautanTantangan());
     if (hasil === 'unduh') toast('Gambar tersimpan. Unggah ke story ya!');
     if (hasil !== 'batal') ga('share', { jenis: 'gambar', cara: hasil, ending: st.akhir });
@@ -733,7 +766,10 @@ window.addEventListener('popstate', () => {
 function tampilKoleksi() {
   const jml = Object.keys(simpan.koleksi).length;
   const jl = LENCANA.filter((l) => simpan.lencana[l.id]).length;
-  $('koleksiSub').textContent = `${jml}/${URUTAN_AKHIR.length} akhir cerita · ${jl}/${LENCANA.length} lencana · ${daftarJurusTerbuka().length}/${JURUS.length} jurus · dimainkan ${simpan.main} kali`;
+  $('koleksiSub').textContent = `${jml}/${URUTAN_AKHIR.length} akhir cerita · ${albumPunya().length}/${ALBUM_TOTAL} kartu warga · ${jl}/${LENCANA.length} lencana · ${daftarJurusTerbuka().length}/${JURUS.length} jurus · dimainkan ${simpan.main} kali`;
+  $('albumSub').textContent = albumPenuh() ? (simpan.koleksi.kolektor ? 'Lengkap. Semua warga Gang Kenanga mengenalmu.' : 'Lengkap! Bertahan sampai gajian di Main Bebas untuk membuka akhir rahasia Kolektor Warga.') : 'Tiap Short Kos Tanggal Tua punya kode. Masukkan di 🔑 Kode Pak RT, lalu kartu wargamu keluar bersama Kartu Emas-nya.';
+  $('albumGrid').innerHTML = KODE_SHORT.map((x) => { const w = x.warga, dapat = simpan.album[w.id];
+    return `<div class="lenc ${dapat ? 'dapat' : 'kunci'}"><span>${dapat ? w.ikon : '❔'}</span><div><b>${dapat ? `${esc(w.nama)} · ${esc(w.gelar)}` : '???'}</b><small>${dapat ? esc(w.teks) : `Kodenya ada di Short: ${esc(x.short)}`}</small></div></div>`; }).join('');
   $('koleksiGrid').innerHTML = URUTAN_AKHIR.map((id) => {
     const a = AKHIR[id], dapat = simpan.koleksi[id];
     return `<div class="kol ${dapat ? 'dapat' : 'kunci'}${a.emas ? ' emas' : ''}${a.rahasia || a.emas ? ' rahasia' : ''}"><img src="${gambarTokoh(a.t, a.e)}" alt="">
@@ -767,8 +803,8 @@ function menu() {
   $('tblProfil').textContent = simpan.namaPemain ? '👤 ' + simpan.namaPemain : '👤';
   aturPasang();
   $('jmlKoleksi').textContent = `(${Object.keys(simpan.koleksi).length}/${URUTAN_AKHIR.length})`;
-  $('tblKode').textContent = simpan.tiketEmas > 0 ? '✨ Kartu Emas siap' : '🔑 Kode Pak RT';
-  $('tblKode').classList.toggle('ada', simpan.tiketEmas > 0);
+  $('tblKode').textContent = tiketEmas() > 0 ? `✨ ${tiketEmas()} Kartu Emas siap` : '🔑 Kode Pak RT';
+  $('tblKode').classList.toggle('ada', tiketEmas() > 0);
   const hariIni = tanggalWITA();
   const aktifStreak = simpan.hariTerakhir === hariIni || simpan.hariTerakhir === tanggalWITA(-1) ? simpan.streak : 0;
   $('infoStreak').textContent = aktifStreak ? `🔥 ${aktifStreak} hari beruntun main` : 'Kartu tantangan harian sama untuk semua orang';
@@ -808,12 +844,13 @@ $('tblSuaraGame').textContent = suaraNyala() ? '🔊' : '🔇';
 
 // ---------- Kode Rahasia Pak RT ----------
 const normalKode = (t) => String(t || '').trim().toUpperCase().replace(/\s+/g, '');
-const kodeSah = () => (CONFIG.kodeRahasia || []).map(normalKode).filter((k) => k && !k.startsWith('ISI-'));
+const kodeSah = () => [...KODE_SHORT.map((x) => x.kode), ...(CONFIG.kodeRahasia || []).map(normalKode)].filter((k) => k && !k.startsWith('ISI-'));
 $('tblKode').onclick = () => {
   bunyi('tap');
   $('inputKode').value = ''; $('kodePesan').hidden = true;
   $('kodeTonton').href = ytShort();
-  if (simpan.tiketEmas > 0) { $('kodePesan').hidden = false; $('kodePesan').className = 'kode-pesan ok'; $('kodePesan').textContent = `✨ Kamu punya ${simpan.tiketEmas} Kartu Emas yang menunggu. Mainkan Main Bebas atau Akhir Bulan Kering untuk memakainya.`; }
+  if (tiketEmas() > 0) { $('kodePesan').hidden = false; $('kodePesan').className = 'kode-pesan ok'; $('kodePesan').textContent = `✨ Kamu punya ${tiketEmas()} Kartu Emas yang menunggu (satu per permainan). Mainkan Main Bebas atau Akhir Bulan Kering untuk memakainya.`; }
+  $('kodeAlbum').textContent = `📒 Album Warga ${albumPunya().length}/${ALBUM_TOTAL}`;
   $('layarKode').classList.add('aktif');
 };
 $('tblPakaiKode').onclick = () => {
@@ -822,12 +859,14 @@ $('tblPakaiKode').onclick = () => {
   if (!kode) { pesan.className = 'kode-pesan gagal'; pesan.textContent = 'Ketik dulu kodenya.'; return; }
   if (simpan.kodeDipakai.includes(kode)) { pesan.className = 'kode-pesan gagal'; pesan.textContent = 'Kode ini sudah kamu pakai. Tunggu kode baru di Short berikutnya.'; ga('kode_tukar', { hasil: 'sudah' }); bunyi('gagal'); return; }
   if (!kodeSah().includes(kode)) { pesan.className = 'kode-pesan gagal'; pesan.textContent = 'Kode tidak dikenal. Cek lagi komentar sematan atau akhir video Short terbaru Kos Tanggal Tua.'; ga('kode_tukar', { hasil: 'salah' }); bunyi('gagal'); getar([30, 40, 30]); return; }
-  simpan.kodeDipakai.push(kode); simpan.tiketEmas = (simpan.tiketEmas || 0) + 1; tulis();
+  simpan.kodeDipakai.push(kode); simpan.antreEmas.push(kode); tulis();
+  const dk = dataKode(kode), ke = dk && KARTU.find((x) => x.id === dk.kartu);
   pesan.className = 'kode-pesan ok';
-  pesan.textContent = '✨ Kode diterima! Kartu Emas "Pak RT Turun Tangan" menunggumu di permainan Main Bebas berikutnya. Terima bantuannya dan bertahan sampai gajian untuk membuka akhir rahasia.';
+  pesan.textContent = `✨ Kode diterima! Kartu Emas "${ke ? namaEmas(ke) : 'Pak RT Turun Tangan'}" menunggumu di permainan Main Bebas berikutnya${tiketEmas() > 1 ? ` (antrean ${tiketEmas()} kartu, satu per permainan)` : ''}.${dk ? ` Saat kartunya keluar, kartu warga ${dk.warga.nama} masuk Album Warga.` : ''} Terima bantuannya dan bertahan sampai gajian untuk membuka akhir rahasia.`;
+  $('kodeAlbum').textContent = `📒 Album Warga ${albumPunya().length}/${ALBUM_TOTAL}`;
   bunyi('menang'); getar([20, 60, 20]);
   ga('kode_tukar', { hasil: 'ok', kode });
-  $('tblKode').textContent = '✨ Kartu Emas siap'; $('tblKode').classList.add('ada');
+  $('tblKode').textContent = `✨ ${tiketEmas()} Kartu Emas siap`; $('tblKode').classList.add('ada');
 };
 $('inputKode').addEventListener('keydown', (e) => { if (e.key === 'Enter') $('tblPakaiKode').click(); });
 $('kodeTonton').addEventListener('click', () => ga('klik_kode_ajak', { dari: 'kode' }));
@@ -874,7 +913,7 @@ $('tblReset').onclick = () => {
     return;
   }
   resetSiap = 0; clearTimeout(b._t);
-  const tetap = { suara: simpan.suara, namaPemain: simpan.namaPemain, namaDitanya: simpan.namaDitanya, kodeDipakai: simpan.kodeDipakai, tiketEmas: simpan.tiketEmas, infoTua: simpan.infoTua };
+  const tetap = { suara: simpan.suara, namaPemain: simpan.namaPemain, namaDitanya: simpan.namaDitanya, kodeDipakai: simpan.kodeDipakai, antreEmas: simpan.antreEmas, album: simpan.album, infoTua: simpan.infoTua };
   for (const k of Object.keys(simpan)) delete simpan[k];
   Object.assign(simpan, AWAL(), tetap);
   hapusRun(); tulis();

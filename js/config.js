@@ -22,14 +22,11 @@ export const CONFIG = {
   // Link Short YouTube terbaru untuk tombol "Kirim kisahku ke Pak RT" dan pengingat kode rahasia.
   // Kosong = membuka kanal YouTube Kos Tanggal Tua.
   shortTerbaru: '',
-  // KODE RAHASIA PAK RT: satu kode per Short. Pemain mengetik kode ini di menu game,
-  // lalu dapat Kartu Emas "Pak RT Turun Tangan" di permainan berikutnya dan bisa membuka akhir "Penghuni Legendaris".
-  // Cara menambah: salin satu baris, ganti tulisan dalam tanda kutip dengan kode baru (huruf/angka, tanpa spasi).
-  // Kode yang diawali "ISI-" diabaikan (contoh saja). Huruf besar/kecil tidak berpengaruh.
+  // KODE RAHASIA PAK RT: daftar kode per Short sekarang ada di js/kode.js (tiap kode punya Kartu Emas dan kartu warga
+  // sendiri, sama dengan daftar di Studio Kos). Baris di bawah hanya untuk kode tambahan darurat: kode di sini
+  // membuka Kartu Emas "Pak RT Turun Tangan" tanpa kartu warga. Huruf besar/kecil tidak berpengaruh.
   // Setelah mengubah file ini: naikkan VERSI di sw.js.
-  kodeRahasia: [
-    'AMPLOP', // Short 1 (komentar sematan)
-  ],
+  kodeRahasia: [],
   // ID pengukuran Google Analytics 4 (contoh 'G-ABC123XYZ'). Kosong = tidak ada yang dimuat.
   ga4: 'G-61YCQXQT6C',
   situs: 'https://kos.littlefindsbylia.my.id',

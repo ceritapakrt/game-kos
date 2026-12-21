@@ -69,6 +69,7 @@ export async function buatKartuHasil(h) {
     c.fillStyle = '#8a6a55'; c.font = `600 32px ${FONT}`; c.fillText(lbl, x, py + 300);
     c.fillStyle = '#2B1B12'; c.font = `900 44px ${FONT}`; c.fillText(v, x, py + 355, 300);
   });
+  if (h.album) { c.textAlign = 'center'; c.fillStyle = h.emas ? '#8a5a00' : '#8a6a55'; c.font = `700 30px ${FONT}`; c.fillText('📒 ' + h.album, W / 2, py + 400); }
   // ajakan
   c.drawImage(kucing, 70, 1700, 150, 150 * kucing.height / kucing.width);
   c.textAlign = 'left'; c.fillStyle = '#FFF6E5'; c.font = `800 42px ${FONT}`;

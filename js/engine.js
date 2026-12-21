@@ -1,5 +1,6 @@
 // Mesin game murni (tanpa DOM), dipakai di browser dan di simulasi Node.
 import { KARTU, AKIBAT, KENANGAN, AKHIR, BUSUR, KONDISI, JURUS, NASIB, KARTU_EMAS } from './data.js';
+import { KARTU_EMAS_SHORT, WARGA_KARTU } from './kode.js';
 
 export const ATUR = {
   saldo0: 150, kenyang0: 70, nama0: 50, susut: 14, pulih: 1, maks: 100,
@@ -87,7 +88,8 @@ export function susunDek(seed, hari = ATUR.hari, opsi = {}) {
     const i = kos[Math.floor(r() * kos.length)]; dipakai.add(i); slot[i] = k;
   };
   for (const id of opsi.kalender || []) { const k = KARTU.find((x) => x.id === id); if (k) taruh(k, 0, 11); }
-  if (opsi.emas) taruh(KARTU_EMAS, 6, 14);
+  // opsi.emas: true (Kartu Emas pertama, id 900) atau id Kartu Emas Short tertentu (901 dst)
+  if (opsi.emas) taruh((typeof opsi.emas === 'number' && KARTU_EMAS_SHORT.find((k) => k.id === opsi.emas)) || KARTU_EMAS, 6, 14);
   return slot.map((k) => k.id);
 }
 
@@ -134,6 +136,9 @@ export function mulai(seed, opsi = {}) {
     tunda: [], kenangan: {}, hitung: { a: 0, b: 0, x: 0 }, nekatMenang: 0, kasbon: 0,
     busur: {}, tuntas: [], langka: [],
     bonusYT: false, selesai: false, akhir: null, sebab: null, hariAkhir: 0, riwayat: [],
+    // Album Warga (v1.4): albumPunya = id kartu warga yang sudah dimiliki, albumTotal = jumlah semua kartu warga.
+    // kolektor = album penuh (dari awal, atau lengkap di permainan ini) → bertahan = akhir "Kolektor Warga".
+    albumPunya: Array.isArray(opsi.albumPunya) ? opsi.albumPunya.slice() : [], albumTotal: opsi.albumTotal || 0, wargaBaru: null, kolektor: !!opsi.kolektor,
   };
   for (const [t, v] of Object.entries(mod.awal.rel)) st.rel[t] += v;
   if (st.memori && AKIBAT[st.memori]) st.tunda.push({ hari: 2, id: st.memori });
@@ -214,7 +219,8 @@ function tutup(st, selamat, akhir, sebab) {
   if (!selamat) { st.akhir = akhir; st.sebab = sebab || akhir; return; }
   st.hariAkhir = st.hariMaks + 1;
   const r = st.rel, batasNekat = st.sulit ? ATUR.sulit.nekat : ATUR.nekat, batasSultan = st.sulit ? ATUR.sulit.sultan : ATUR.sultan;
-  if (st.restu) st.akhir = 'legendaris';
+  if (st.kolektor) st.akhir = 'kolektor';
+  else if (st.restu) st.akhir = 'legendaris';
   else if (pertapa(st)) st.akhir = 'pertapa';
   else if (st.tantangan && st.nama >= ATUR.tamuNama) st.akhir = 'tamu';
   else if (r.tata >= ATUR.tata) st.akhir = 'tata';
@@ -258,6 +264,11 @@ export function pilih(st, k, kunci) {
       if (nx && h <= st.hariMaks) { st.sisip.push({ hari: h, id: nx.id }); st.busur[k.busur] = k.step + 1; }
     }
   }
+  // Kartu Emas: kartu warga masuk album saat kartunya dimainkan (pilihan apa pun)
+  if (k.emas && WARGA_KARTU[k.id]) {
+    const w = WARGA_KARTU[k.id]; if (!st.albumPunya) st.albumPunya = [];
+    if (!st.albumPunya.includes(w)) { st.albumPunya.push(w); st.wargaBaru = w; if (st.albumTotal && st.albumPunya.length >= st.albumTotal) st.kolektor = true; }
+  }
   const sebelum = { s: st.saldo, k: st.kenyang, n: st.nama };
   if (st.hari <= ATUR_PERTAPA.hari && tawaranMakan(k)) {
     st.tawaranMakan++;
@@ -287,6 +298,7 @@ export function bonusYoutube(st) {
 // Julukan dari gaya main, untuk kartu hasil.
 export function julukan(st) {
   const h = st.hitung, tot = h.a + h.b + h.x || 1, r = st.rel;
+  if (st.akhir === 'kolektor') return 'Sahabat Seluruh Gang';
   if (st.akhir === 'legendaris') return 'Murid Kesayangan Pak RT';
   if (st.akhir === 'pertapa') return 'Pertapa Sakti Kamar 3';
   if (st.akhir === 'pingsan') return 'Perut Karet Gagal';

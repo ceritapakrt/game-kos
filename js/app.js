@@ -464,6 +464,7 @@ function putuskan(kunci) {
   k.addEventListener('pointerup', lepas); k.addEventListener('pointercancel', lepas);
   ['pilA', 'pilB', 'pilX'].forEach((id) => $(id).addEventListener('click', () => putuskan($(id).dataset.k)));
   document.addEventListener('keydown', (e) => {
+    if ($('layarHari').classList.contains('aktif')) { if (e.key === 'Enter' || e.key === ' ') $('layarHari').click(); return; }
     if (!$('layarGame').classList.contains('aktif')) return;
     if (e.key === 'ArrowLeft') putuskan('a'); else if (e.key === 'ArrowRight') putuskan('b'); else if (e.key === 'ArrowUp') putuskan('x');
     else if ((e.key === 'Enter' || e.key === ' ') && !$('lanjutBox').hidden) $('tblLanjut').click();

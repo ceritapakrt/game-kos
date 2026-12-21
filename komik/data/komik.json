@@ -1,7 +1,7 @@
 {
  "versi": 1,
  "judul": "Kasus Kos",
- "diperbarui": "2026-12-21T03:57:46.815Z",
+ "diperbarui": "2026-12-21T12:36:20.426Z",
  "volume": [
   {
    "no": 1,
@@ -372,6 +372,59 @@
    ],
    "sampul": "vol-01/sampul.jpg",
    "rev": "mxwqv4cf"
+  },
+  {
+   "no": 2,
+   "judul": "Tanggal Tua Horor",
+   "genre": "Horor ringan",
+   "deskripsi": "",
+   "episode": [
+    {
+     "id": "v02e01",
+     "no": 1,
+     "judul": "Kotak Pita Hitam di Depan Pintu Kamar Nomor Tiga",
+     "teaser": "Kenapa kotak berpita hitam ini selalu berpindah tiap lampu dimatikan?",
+     "tanggal": "2026-12-21",
+     "rev": "mxx9dzre",
+     "sampul": "vol-02/ep-01/sampul.jpg",
+     "halaman": [
+      {
+       "src": "vol-02/ep-01/01.jpg"
+      },
+      {
+       "src": "vol-02/ep-01/02.jpg"
+      },
+      {
+       "src": "vol-02/ep-01/03.jpg"
+      },
+      {
+       "src": "vol-02/ep-01/04.jpg"
+      },
+      {
+       "src": "vol-02/ep-01/05.jpg"
+      },
+      {
+       "src": "vol-02/ep-01/06.jpg"
+      },
+      {
+       "src": "vol-02/ep-01/07.jpg"
+      },
+      {
+       "src": "vol-02/ep-01/08.jpg"
+      },
+      {
+       "src": "vol-02/ep-01/09.jpg"
+      },
+      {
+       "src": "vol-02/ep-01/10.jpg"
+      },
+      {
+       "src": "vol-02/ep-01/11.jpg"
+      }
+     ],
+     "sumber": "smxx8s913apm1:emxx8vjau99wq"
+    }
+   ]
   }
  ]
 }

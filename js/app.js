@@ -171,8 +171,10 @@ function pilihJurus(mode) {
   const ns = nasibById(nasibPilihan);
   $('jurusNasib').hidden = !ns;
   if (ns) $('jurusNasib').textContent = `${ns.ikon} Nasibmu: ${ns.nama}. ${ns.ket}`;
-  $('jurusEmas').hidden = !(pakaiRoda(mode) && tiketEmas() > 0);
-  if (tiketEmas() > 0) { const d = dataKode(simpan.antreEmas[0]), k = d && KARTU.find((x) => x.id === d.kartu); $('jurusEmas').innerHTML = `✨ <b>Kartu Emas${k ? ` "${esc(namaEmas(k))}"` : ' Pak RT'}</b> ikut di permainan ini. Kartu warga ${d ? esc(d.warga.nama) : ''} masuk Album Warga saat kartunya keluar. Terima bantuannya dan bertahan sampai gajian untuk membuka akhir rahasia.`; }
+  $('jurusEmas').hidden = !(pakaiRoda(mode) && (tiketEmas() > 0 || (bacaRun() && emasBelumKeluar(bacaRun().st))));
+  // kartu yang benar-benar dipakai: Kartu Emas dari ronde lama yang ditinggal kembali ke depan antrean lebih dulu
+  const rLama = bacaRun(), kembali = rLama ? emasBelumKeluar(rLama.st) : null;
+  if (kembali || tiketEmas() > 0) { const d = dataKode(kembali || simpan.antreEmas[0]), k = d && KARTU.find((x) => x.id === d.kartu); $('jurusEmas').innerHTML = `✨ <b>Kartu Emas${k ? ` "${esc(namaEmas(k))}"` : ' Pak RT'}</b> ikut di permainan ini. Kartu warga ${d ? esc(d.warga.nama) : ''} masuk Album Warga saat kartunya keluar. Terima bantuannya dan bertahan sampai gajian untuk membuka akhir rahasia.`; }
   $('jurusList').innerHTML = acak.map((j) => `<button class="jurus" data-j="${j.id}"><span class="jurus-ikon">${j.ikon}</span><b>${j.nama}</b><small>${j.ket}</small></button>`).join('');
   $('jurusInfo').textContent = `${terbuka.length} dari ${JURUS.length} jurus terbuka. Jurus baru terbuka dari akhir cerita dan kisah yang kamu tuntaskan.`;
   $('jurusList').querySelectorAll('.jurus').forEach((b) => (b.onclick = () => { bunyi('tap'); tutupOverlay('layarJurus'); mulaiRun(mode, b.dataset.j, nasibPilihan); }));

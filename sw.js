@@ -1,6 +1,6 @@
 // Service worker: game tetap bisa dimainkan offline setelah dibuka sekali.
 // Naikkan VERSI setiap kali ada perubahan file supaya pemain mendapat versi baru.
-const VERSI = 'kos-v1.2.3';
+const VERSI = 'kos-v1.2.4';
 const FILE = [
   './',
   'index.html',
@@ -67,6 +67,14 @@ self.addEventListener('fetch', (e) => {
   if (url.pathname.startsWith(new URL('komik', self.registration.scope).pathname)) return;
   if (req.mode === 'navigate') {
     e.respondWith(fetch(req).catch(() => caches.match('index.html')));
+    return;
+  }
+  // Kode dan tampilan (js, css, manifest): ambil dari server dulu supaya pembaruan langsung terasa, cache hanya cadangan offline.
+  if (/\.(js|css|webmanifest)$/.test(url.pathname)) {
+    e.respondWith(fetch(req).then((res) => {
+      if (res.ok) { const salin = res.clone(); caches.open(VERSI).then((c) => c.put(req, salin)); }
+      return res;
+    }).catch(() => caches.match(req, { ignoreSearch: true })));
     return;
   }
   e.respondWith(caches.match(req, { ignoreSearch: true }).then((hit) => hit || fetch(req).then((res) => {

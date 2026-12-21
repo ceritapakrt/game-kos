@@ -1,6 +1,6 @@
 // Service worker: game tetap bisa dimainkan offline setelah dibuka sekali.
 // Naikkan VERSI setiap kali ada perubahan file supaya pemain mendapat versi baru.
-const VERSI = 'kos-v1.2.1';
+const VERSI = 'kos-v1.2.2';
 const FILE = [
   './',
   'index.html',
@@ -53,7 +53,8 @@ const FILE = [
   'ikon/maskable-512.png'
 ];
 self.addEventListener('install', (e) => {
-  e.waitUntil(caches.open(VERSI).then((c) => c.addAll(FILE)).then(() => self.skipWaiting()));
+  // cache: 'reload' supaya file baru diambil langsung dari server, bukan dari cache HTTP lama.
+  e.waitUntil(caches.open(VERSI).then((c) => c.addAll(FILE.map((f) => new Request(f, { cache: 'reload' })))).then(() => self.skipWaiting()));
 });
 self.addEventListener('activate', (e) => {
   e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k !== VERSI).map((k) => caches.delete(k)))).then(() => self.clients.claim()));

@@ -1,7 +1,7 @@
 {
  "versi": 1,
  "judul": "Kasus Kos",
- "diperbarui": "2026-12-21T12:36:20.426Z",
+ "diperbarui": "2026-12-21T12:50:13.751Z",
  "volume": [
   {
    "no": 1,
@@ -423,6 +423,51 @@
       }
      ],
      "sumber": "smxx8s913apm1:emxx8vjau99wq"
+    },
+    {
+     "id": "v02e02",
+     "no": 2,
+     "judul": "Bayangan Bergetar di Bagasi Bus Mudik Tengah Malam",
+     "teaser": "Apa yang bergerak di dalam keranjang gelap selama perjalanan mudik?",
+     "tanggal": "2026-12-21",
+     "rev": "mxx9vurb",
+     "sampul": "vol-02/ep-02/sampul.jpg",
+     "halaman": [
+      {
+       "src": "vol-02/ep-02/01.jpg"
+      },
+      {
+       "src": "vol-02/ep-02/02.jpg"
+      },
+      {
+       "src": "vol-02/ep-02/03.jpg"
+      },
+      {
+       "src": "vol-02/ep-02/04.jpg"
+      },
+      {
+       "src": "vol-02/ep-02/05.jpg"
+      },
+      {
+       "src": "vol-02/ep-02/06.jpg"
+      },
+      {
+       "src": "vol-02/ep-02/07.jpg"
+      },
+      {
+       "src": "vol-02/ep-02/08.jpg"
+      },
+      {
+       "src": "vol-02/ep-02/09.jpg"
+      },
+      {
+       "src": "vol-02/ep-02/10.jpg"
+      },
+      {
+       "src": "vol-02/ep-02/11.jpg"
+      }
+     ],
+     "sumber": "smxx8s913apm1:emxx9etp033eq"
     }
    ]
   }

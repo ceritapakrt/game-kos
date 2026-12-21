@@ -126,7 +126,7 @@ function hitungSaldo(target, animasi) {
   el.className = target < awal ? 'turun' : 'naik';
   const t0 = performance.now(), dur = 700; let terakhir = 0;
   const jalan = (t) => {
-    const p = Math.min(1, (t - t0) / dur), v = awal + (target - awal) * (1 - Math.pow(1 - p, 3));
+    const p = Math.max(0, Math.min(1, (t - t0) / dur)), v = awal + (target - awal) * (1 - Math.pow(1 - p, 3));
     el.textContent = rupiah(Math.max(0, Math.round(v * 10) / 10));
     if (t - terakhir > 60) { bunyi('detik'); terakhir = t; }
     if (p < 1) hitungSaldo._r = requestAnimationFrame(jalan);

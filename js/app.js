@@ -308,7 +308,14 @@ function emasBelumKeluar(s2) {
   const id = s2.dek.find((x) => x >= 900 && x < 1000); if (id == null || s2.log.some((e) => e.id === id)) return null;
   return s2.emasKode || (KODE_SHORT.find((x) => x.kartu === id) || {}).kode || 'AMPLOP';
 }
-const namaEmas = (k) => k.id === 900 ? 'Pak RT Turun Tangan' : (k.judulEmas || ({ 901: 'Pak Parkir Muncul Tiba-tiba', 902: 'Layar Tancap Sabtu Malam', 903: 'Kerupuk Mbah Kapan', 904: 'Senter Pak Hansip', 905: 'Jalan Satu Arah' }[k.id] || 'Kartu Emas'));
+const namaEmas = (k) => k.id === 900 ? 'Pak RT Turun Tangan' : (k.judulEmas || ({ 901: 'Pak Parkir Muncul Tiba-tiba', 902: 'Layar Tancap Sabtu Malam', 903: 'Kerupuk Mbah Kapan', 904: 'Senter Pak Hansip', 905: 'Jalan Satu Arah', 906: 'Bisikan Bendahara Kos' }[k.id] || 'Kartu Emas'));
+// Kartu Emas jenis Intip: bisikan kartu pertama hari berikutnya (dibaca dari dek; kisah berantai bisa menyela)
+function bisikanBesok() {
+  if (!st || st.hari >= st.hariMaks) return '🔍 Bisikan: "Besok gajian. Bertahanlah malam ini."';
+  const id = st.dek[st.hari * ATUR.perHari], k = KARTU.find((x) => x.id === id);
+  if (!k || k.akhir) return '🔍 Bisikan: "Besok sepi. Simpan tenagamu."';
+  return `🔍 Bisikan untuk besok: ${TOKOH[k.t].nama} akan bilang, "${k.q}"`;
+}
 // ---------- Ronde tersimpan otomatis ----------
 // Seluruh keadaan permainan berupa data biasa, jadi bisa disimpan utuh setelah tiap langkah.
 const KUNCI_RUN = 'kosTanggalTua.run';
@@ -422,7 +429,7 @@ function tampilKartu(k) {
   if (st.dilihat && !k.akhir && !k.busur && !k.langka && !k.emas && !k.kalender) st.dilihat.push(k.id);
   const tagKalender = k.kalender ? (k.kalender.includes('12-31') || k.kalender.includes('01-01') ? '🎆 KARTU TAHUN BARU' : '🎄 KARTU NATAL') : '';
   const tag = k.emas ? '★ KARTU EMAS PAK RT ★' : k.langka ? '✦ KARTU LANGKA ✦' : tagKalender || (k.busur ? `${BUSUR[k.busur].nama} ${k.step}/${BUSUR[k.busur].panjang}` : '');
-  siapkanKartu({ t: k.t, e: k.e, l: k.l, nama: TOKOH[k.t].nama, teks: k.q, tag, langka: k.langka || k.emas, gaya: k.emas ? 'emas' : k.kalender ? 'kalender' : '' });
+  siapkanKartu({ t: k.t, e: k.e, l: k.l, nama: TOKOH[k.t].nama, teks: k.intip ? k.q + ' ' + bisikanBesok() : k.q, tag, langka: k.langka || k.emas, gaya: k.emas ? 'emas' : k.kalender ? 'kalender' : '' });
   if (k.langka || k.emas) { bunyi('berhasil'); getar([15, 30, 15]); }
   if (k.emas) { setTimeout(() => bunyi('menang'), 250); ga('kartu_emas_muncul', { mode: st.mode }); }
   // Jejak teman: apa yang dipilih temanmu di kartu yang sama

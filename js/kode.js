@@ -17,6 +17,8 @@ export const KODE_SHORT = [
     warga: { id: 'pakhansip', ikon: '🔦', nama: 'Pak Hansip', gelar: 'Penyorot Jalan Kosong', teks: 'Senternya menyorot yang tidak kamu lihat, sampai kamu ikut melihatnya.' } },
   { kode: 'PUTARBALIK', kartu: 905, short: 'Salah jalan, warga yang dimarahi',
     warga: { id: 'lawanarah', ikon: '🛵', nama: 'Si Lawan Arah', gelar: 'Pengendara Paling Percaya Diri', teks: 'Salah arah, tapi yakinnya melebihi rambu.' } },
+  { kode: 'GAJIAN', kartu: 906, short: 'Dodo selalu bangkrut tanggal 23 (Short peluncuran game)',
+    warga: { id: 'bendahara', ikon: '📒', nama: 'Bendahara Kos', gelar: 'Pemegang Buku Kas Rahasia', teks: 'Tahu siapa yang datang besok, karena semua utang tercatat di bukunya.' } },
 ];
 
 const restu = (o) => ({ ...o, restu: true });
@@ -58,6 +60,16 @@ export const KARTU_EMAS_SHORT = [
     x: { l: 'Jadi tukang atur jalan dadakan', p: 0.6,
       w: restu({ s: 35, n: 6, r: { butagih: 1, pakrt: 2 }, e: 'kaget', h: 'Kamu mengatur jalan seperti polisi. Semua motor menurut, termasuk yang lawan arah. Warga memberi tip.' }),
       f: { n: -6, r: { butagih: -1 }, e: 'marah', h: 'Peluitmu bikin dua motor bingung dan satu gerobak putar balik. Sekarang kamu yang dimarahi.' } } },
+  // Kartu Emas jenis Intip: teks kartu ini menampilkan bisikan kartu pertama hari berikutnya (intip: true),
+  // jadi pemain bisa memilih sambil tahu apa yang datang besok. Hadiahnya sedikit lebih kecil dari kartu lain
+  // karena bisikannya sendiri adalah keuntungan.
+  { id: 906, emas: true, intip: true, warga: 'bendahara', t: 'pakirit', e: 'curiga', l: 'teras',
+    q: 'Pak Irit, bendahara kos, menarikmu ke balik tangga. "Aku pegang buku kas. Aku tahu siapa yang datang besok. Mau kubisiki?"',
+    a: restu({ l: 'Dengarkan bisikannya', s: 25, n: 6, r: { pakirit: 2, pakrt: 1 }, e: 'senang', h: 'Kamu mencatat bisikan itu di telapak tangan. Pak Irit menyelipkan Rp25.000 "uang tutup mulut". Dari atap, aku mengangguk.' }),
+    b: { l: 'Tidak, aku suka kejutan', n: 3, e: 'biasa', h: 'Pak Irit menutup bukunya pelan. Besok tetap besok, tapi kamu tidak tahu isinya.' },
+    x: { l: 'Minta lihat buku kas sekalian', p: 0.55,
+      w: restu({ s: 40, r: { pakirit: 2, pakrt: 1 }, e: 'kaget', h: 'Di buku kas ada uang kembalian iuranmu yang lupa dibayarkan. Rp40.000. Pak Irit pura-pura tidak ingat.' }),
+      f: { n: -4, r: { pakirit: -1 }, e: 'marah', h: 'Pak Irit memeluk bukunya seperti anak sendiri. "Ini rahasia negara kos!" Kamu dicap mata-mata.' } } },
 ];
 // Kartu Emas pertama (900) memberi kartu warga Bu Tagih.
 export const WARGA_KARTU = Object.fromEntries(KODE_SHORT.map((x) => [x.kartu, x.warga.id]));

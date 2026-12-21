@@ -15,7 +15,9 @@ export const LATAR = ['teras', 'dapur', 'jemuran', 'kamarmandi', 'warung', 'mini
 
 import { KARTU_BARU, AKIBAT_BARU } from './kartu-baru.js';
 import { KARTU_TAMBAHAN } from './kartu-tambahan.js';
+import { KARTU_V12, AKIBAT_V12, KARTU_KALENDER, AKIBAT_KALENDER, KARTU_EMAS, AKHIR_V12 } from './kartu-v12.js';
 export { BUSUR, KONDISI, JURUS } from './kartu-baru.js';
+export { NASIB, KARTU_EMAS } from './kartu-v12.js';
 
 const KARTU_DASAR = [
   { id: 1, t: 'butagih', e: 'curiga', l: 'teras', hari: [1, 3], yt: 'listrik',
@@ -382,8 +384,8 @@ const AKIBAT_DASAR = {
   ingatPakRTBaik: { t: 'pakrt', e: 'santai', l: 'kamar', q: 'Kamu baik pada kucing. Aku menangkap tikus untukmu. Sama-sama.', n: 3, h: 'Ada tikus di depan pintumu. Hadiah tulus. Kamu tidak berterima kasih.' },
 };
 
-export const KARTU = [...KARTU_DASAR, ...KARTU_BARU, ...KARTU_TAMBAHAN];
-export const AKIBAT = { ...AKIBAT_DASAR, ...AKIBAT_BARU };
+export const KARTU = [...KARTU_DASAR, ...KARTU_BARU, ...KARTU_V12, ...KARTU_KALENDER, KARTU_EMAS, ...KARTU_TAMBAHAN];
+export const AKIBAT = { ...AKIBAT_DASAR, ...AKIBAT_BARU, ...AKIBAT_V12, ...AKIBAT_KALENDER };
 
 export const KENANGAN = [
   { id: 'ingatDodoBaik', hari: 7, tokoh: 'dodo', min: 4 },
@@ -462,6 +464,9 @@ export const AKHIR = {
   tamu: { judul: 'Penghuni Tamu', t: 'pakrt', e: 'kaget', l: 'gerbang', menang: true, rahasia: true,
     teks: 'Kamu datang karena ditantang teman, dan bertahan dengan nama baik. Bu Tagih menawarkan kamar tetap. Selamat, kamu resmi anak kos.',
     petunjuk: 'Rahasia. Mainkan tantangan dari link teman.' },
+  ...AKHIR_V12,
 };
 
-export const URUTAN_AKHIR = ['paspasan', 'sultan', 'nekat', 'tata', 'anakemas', 'diusir', 'pingsan', 'tamu'];
+// URUTAN_DASAR: 8 akhir v1 (syarat lencana Legenda Kos). Dua akhir v1.2 (legendaris, pertapa) ikut dikoleksi.
+export const URUTAN_DASAR = ['paspasan', 'sultan', 'nekat', 'tata', 'anakemas', 'diusir', 'pingsan', 'tamu'];
+export const URUTAN_AKHIR = [...URUTAN_DASAR, 'legendaris', 'pertapa'];

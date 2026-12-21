@@ -33,7 +33,10 @@
   <section id="layarMenu" class="layar">
     <div class="menu-atas">
       <span class="lencana13">13+ <small>untuk 13 tahun ke atas</small></span>
-      <button id="tblSuara" class="ikon-btn" aria-label="Suara">🔊</button>
+      <div class="menu-kanan">
+        <button id="tblKode" class="pil-kode">🔑 Kode Pak RT</button>
+        <button id="tblSuara" class="ikon-btn" aria-label="Suara">🔊</button>
+      </div>
     </div>
     <div class="judul">
       <div class="judul-kecil">Dari serial Kos Tanggal Tua</div>
@@ -66,7 +69,10 @@
     <header class="hud">
       <div class="hud-baris">
         <div class="hud-hari"><b id="hudHari">Hari 1</b><span id="hudTitik" class="titik"></span></div>
-        <button id="tblKeluar" class="ikon-btn kecil" aria-label="Menu">☰</button>
+        <div class="hud-kanan">
+          <button id="tblSuaraGame" class="ikon-btn kecil" aria-label="Suara">🔊</button>
+          <button id="tblKeluar" class="ikon-btn kecil" aria-label="Menu">☰</button>
+        </div>
       </div>
       <div class="hud-kondisi" id="hudKondisi"></div>
       <div class="hud-baris">
@@ -84,6 +90,7 @@
         <div class="stempel atas" id="stempelX">NEKAT!</div>
         <div id="panel" class="panel">
           <div class="panel-tag" id="panelTag"></div>
+          <div class="jejak" id="jejakTeman" hidden></div>
           <div class="panel-nama" id="panelNama"></div>
           <div class="panel-teks" id="panelTeks"></div>
           <div class="panel-hasil" id="panelHasil" hidden>
@@ -136,11 +143,29 @@
         <img src="aset/tokoh/pakrt-sinis.webp" alt="" class="gelembung-kucing">
         <p id="akhirTeks"></p>
       </div>
+      <div class="hampir" id="hampirBox" hidden>
+        <div class="hampir-judul" id="hampirJudul">Hampir saja!</div>
+        <div class="hampir-isi" id="hampirIsi"></div>
+        <div class="hampir-bar"><i id="hampirBar"></i><span>💰 Gajian</span></div>
+        <button class="btn utama coba-lagi" id="tblCobaLagi">↻ Coba lagi</button>
+      </div>
       <div class="akhir-julukan">Julukanmu: <b id="akhirJulukan"></b></div>
       <div class="akhir-stat" id="akhirStat"></div>
       <div class="akhir-lencana" id="akhirLencana" hidden></div>
       <div class="akhir-banding" id="akhirBanding" hidden></div>
       <div class="akhir-koleksi" id="akhirKoleksi"></div>
+      <div class="cerita" id="ceritaBox">
+        <div class="cerita-judul">📜 Kisahmu versi Pak RT</div>
+        <p class="cerita-buka" id="ceritaBuka"></p>
+        <ul class="cerita-list" id="ceritaList"></ul>
+        <p class="cerita-tutup" id="ceritaTutup"></p>
+        <div class="cerita-nilai" id="ceritaNilai"></div>
+        <div class="baris2">
+          <button class="btn tipis" id="tblBagikanCerita">Bagikan kisahku</button>
+          <a class="btn kirim-kisah" id="tblKirimKisah" target="_blank" rel="noopener">📮 Kirim ke Pak RT</a>
+        </div>
+        <small class="cerita-ket">"Kirim ke Pak RT" menyalin kisahmu dan membuka Short terbaru Kos Tanggal Tua. Tempel di kolom komentar. Kisah paling absurd bisa dibacakan Pak RT di Short berikutnya.</small>
+      </div>
       <div class="akhir-tombol">
         <button class="btn utama" id="tblBagikan">Bagikan Kartu Hasil</button>
         <button class="btn" id="tblTantang">Tantang Teman</button>
@@ -151,6 +176,7 @@
         <a class="btn komik" href="komik/" data-komik="akhir">📖 Baca komik Kasus Kos</a>
       </div>
       <a id="promoProduk" class="promo-produk" target="_blank" rel="noopener" hidden></a>
+      <a class="kode-ajak" id="kodeAjak" target="_blank" rel="noopener">🔑 Tiap Short baru Kos Tanggal Tua membawa <b>kode rahasia Pak RT</b>. Tonton sampai habis, masukkan kodenya di menu, buka Kartu Emas.</a>
       <div class="akhir-ikuti">
         <div class="ikuti-judul">Suka Pak RT dan anak kos?</div>
         <div class="ikuti-sub">Ceritanya ada tiap pagi di serial Kos Tanggal Tua.</div>
@@ -181,10 +207,42 @@
       <img src="aset/tokoh/pakrt-santai.webp" alt="" class="jurus-kucing">
       <h2 id="jurusJudul">Pilih jurusmu</h2>
       <div class="kondisi-hari" id="jurusKondisi" hidden></div>
+      <div class="kondisi-hari" id="jurusNasib" hidden></div>
+      <div class="kondisi-hari emas" id="jurusEmas" hidden>✨ <b>Kartu Emas Pak RT</b> ikut di permainan ini. Terima bantuannya dan bertahan sampai gajian untuk membuka akhir rahasia.</div>
       <p class="jurus-sub">Satu jurus menemanimu sampai gajian. Pilih yang cocok dengan gayamu.</p>
       <div class="jurus-list" id="jurusList"></div>
       <p class="jurus-info" id="jurusInfo"></p>
       <button class="btn tipis" id="tblBatalJurus">Kembali</button>
+    </div>
+  </section>
+
+  <!-- RODA NASIB -->
+  <section id="layarRoda" class="layar overlay">
+    <div class="roda-isi">
+      <h2>Roda Nasib Awal Bulan</h2>
+      <p class="roda-sub">Putar sekali. Nasibmu menentukan keadaan awal. Jurusnya tetap kamu yang pilih.</p>
+      <div class="roda-wadah">
+        <div class="roda-jarum">▼</div>
+        <div class="roda" id="roda"></div>
+        <button class="roda-tengah" id="tblPutar">PUTAR</button>
+      </div>
+      <div class="roda-hasil" id="rodaHasil" hidden></div>
+      <button class="btn utama" id="tblRodaLanjut" hidden>Pilih jurus ▶</button>
+      <button class="btn tipis" id="tblBatalRoda">Kembali</button>
+    </div>
+  </section>
+
+  <!-- KODE RAHASIA -->
+  <section id="layarKode" class="layar overlay">
+    <div class="kode-isi">
+      <img src="aset/tokoh/pakrt-santai.webp" alt="" class="jurus-kucing">
+      <h2>Kode Rahasia Pak RT</h2>
+      <p class="jurus-sub">Kodenya ada di Short Kos Tanggal Tua. Masukkan di sini untuk membuka Kartu Emas "Pak RT Turun Tangan" di permainan Main Bebas berikutnya.</p>
+      <input id="inputKode" class="input-kode" maxlength="24" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="KETIK KODE">
+      <button class="btn utama" id="tblPakaiKode">Pakai kode</button>
+      <div class="kode-pesan" id="kodePesan" hidden></div>
+      <a class="btn yt-btn" id="kodeTonton" target="_blank" rel="noopener">▶ Cari kodenya di YouTube</a>
+      <button class="btn tipis" id="tblTutupKode">Kembali</button>
     </div>
   </section>
 

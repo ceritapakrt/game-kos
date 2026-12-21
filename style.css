@@ -214,3 +214,54 @@ button { font-family: inherit; }
 .jurus:active { transform: translateY(3px); box-shadow: 0 1px 0 rgba(0,0,0,.25); }
 .jurus-ikon { grid-row: span 2; font-size: 32px; text-align: center; }
 .jurus b { font-size: 16px; } .jurus small { font-size: 13px; color: var(--coklat2); }
+
+/* v1.2 */
+.menu-kanan, .hud-kanan { display: flex; gap: 8px; align-items: center; }
+.pil-kode { border: 2px solid #f2c94c; background: linear-gradient(90deg, #c8921f, #f2c94c); color: #3b2500; font-weight: 900; font-size: 13px; padding: 8px 12px; border-radius: 999px; cursor: pointer; box-shadow: 0 0 12px rgba(242,201,76,.45); }
+.pil-kode.ada { animation: denyut 1.2s infinite; }
+.jejak { background: #e6f1ff; color: #1b3f73; border-radius: 10px; padding: 6px 9px; font-size: 12.5px; font-weight: 700; margin: 2px 0 8px; line-height: 1.3; }
+.panel.emas { background: linear-gradient(160deg, #fff3c4, #ffd970); box-shadow: 0 0 0 5px #c8921f, 0 0 30px rgba(255,200,60,.9), 0 8px 24px rgba(0,0,0,.35); }
+.panel.kalender { box-shadow: 0 0 0 4px #2FA35B, 0 8px 24px rgba(0,0,0,.35); }
+.panel-tag.hijau { background: #2FA35B; color: #fff; }
+.hampir { background: rgba(229,72,77,.16); border: 2px solid var(--merah); border-radius: 16px; padding: 12px; margin: 10px 0; }
+.hampir-judul { font-weight: 900; font-size: 22px; color: #ff9a9d; letter-spacing: .5px; }
+.hampir-isi { font-size: 15px; font-weight: 700; margin: 4px 0 8px; display: grid; gap: 2px; }
+.hampir-isi b { color: #fff; }
+.hampir-bar { position: relative; height: 16px; background: rgba(255,255,255,.15); border-radius: 9px; overflow: hidden; margin-bottom: 10px; }
+.hampir-bar i { position: absolute; left: 0; top: 0; bottom: 0; background: linear-gradient(90deg, var(--oranye), var(--merah)); border-radius: 9px; transition: width 1s ease-out; }
+.hampir-bar span { position: absolute; right: 6px; top: 0; font-size: 11px; font-weight: 800; line-height: 16px; }
+.btn.coba-lagi { width: 100%; font-size: 20px; padding: 16px; animation: denyut 1.4s infinite; }
+.cerita { margin: 14px 0; background: var(--krem); color: var(--coklat); border-radius: 18px; padding: 14px; text-align: left; }
+.cerita-judul { font-weight: 900; font-size: 16px; color: var(--oranye); }
+.cerita-buka { font-style: italic; margin: 6px 0; font-size: 14px; color: var(--coklat2); }
+.cerita-list { margin: 0 0 6px; padding-left: 18px; display: grid; gap: 6px; font-size: 14px; line-height: 1.35; font-weight: 600; }
+.cerita-tutup { font-weight: 800; color: #b4561c; margin: 6px 0; font-size: 14px; }
+.cerita-nilai { display: inline-block; background: var(--oranye); color: #fff; font-weight: 900; border-radius: 10px; padding: 4px 10px; margin-bottom: 10px; }
+.cerita .btn.tipis { background: rgba(43,27,18,.08); color: var(--coklat); border-color: rgba(43,27,18,.25); font-size: 14px; }
+.btn.kirim-kisah { display: flex; align-items: center; justify-content: center; text-decoration: none; background: #e62117; color: #fff; font-size: 14px; }
+.cerita-ket { display: block; margin-top: 8px; font-size: 11.5px; color: var(--coklat2); line-height: 1.35; }
+.kode-ajak { display: block; margin-top: 14px; background: linear-gradient(135deg, rgba(200,146,31,.35), rgba(242,201,76,.25)); border: 2px solid #f2c94c; color: var(--krem); text-decoration: none; border-radius: 14px; padding: 11px 12px; font-size: 13px; line-height: 1.35; text-align: left; }
+.kode-ajak b { color: #ffd970; }
+#layarRoda, #layarKode { z-index: 26; overflow-y: auto; }
+.roda-isi, .kode-isi { padding: max(18px, env(safe-area-inset-top)) 18px 24px; color: var(--krem); text-align: center; display: flex; flex-direction: column; gap: 12px; align-items: stretch; margin: auto 0; }
+.roda-isi h2, .kode-isi h2 { margin: 0; color: #fff; }
+.roda-sub { margin: 0; font-size: 13px; opacity: .8; }
+.roda-wadah { position: relative; width: min(78vw, 310px); aspect-ratio: 1; align-self: center; }
+.roda { position: absolute; inset: 0; border-radius: 50%; border: 6px solid var(--krem); box-shadow: 0 8px 24px rgba(0,0,0,.5); transition: transform 3.4s cubic-bezier(.12,.8,.18,1); }
+.roda.instan { transition: none; }
+.roda-label { position: absolute; left: 50%; top: 50%; width: 0; height: 0; }
+.roda-label span { position: absolute; left: -18px; top: -18px; width: 36px; height: 36px; font-size: 26px; text-align: center; line-height: 36px; }
+.roda-jarum { position: absolute; left: 50%; top: -16px; transform: translateX(-50%); z-index: 3; font-size: 30px; color: var(--merah); text-shadow: 0 2px 0 #fff, 0 3px 6px rgba(0,0,0,.6); }
+.roda-tengah { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 30%; aspect-ratio: 1; border-radius: 50%; border: 4px solid #fff; background: var(--oranye); color: #fff; font-weight: 900; font-size: 15px; z-index: 2; cursor: pointer; box-shadow: 0 4px 10px rgba(0,0,0,.4); }
+.roda-tengah:disabled { opacity: 1; filter: none; background: var(--coklat2); }
+.roda-hasil { background: var(--krem); color: var(--coklat); border-radius: 16px; padding: 12px; animation: muncul .4s; }
+.roda-hasil .ikon { font-size: 36px; } .roda-hasil b { display: block; font-size: 18px; } .roda-hasil small { font-size: 13px; color: var(--coklat2); }
+.input-kode { font-family: inherit; font-size: 24px; font-weight: 900; text-align: center; letter-spacing: 3px; text-transform: uppercase; padding: 14px; border-radius: 14px; border: 3px solid #f2c94c; background: #fff8dc; color: var(--coklat); user-select: text; -webkit-user-select: text; }
+.kode-pesan { background: var(--krem); color: var(--coklat); border-radius: 14px; padding: 10px 12px; font-weight: 700; font-size: 14px; }
+.kode-pesan.ok { background: linear-gradient(160deg, #fff3c4, #ffd970); border: 2px solid #c8921f; }
+.kode-pesan.gagal { background: #fde0e0; color: #8a1c20; }
+.btn.yt-btn { background: #e62117; color: #fff; text-decoration: none; display: block; }
+.kondisi-hari.emas { background: linear-gradient(160deg, #fff3c4, #ffd970); border-left-color: #c8921f; font-size: 13px; }
+.kol.emas.dapat { background: linear-gradient(160deg, rgba(255,217,112,.35), rgba(200,146,31,.35)); border-color: #f2c94c; }
+.kol.rahasia.kunci b { letter-spacing: 2px; }
+.kol.rahasia.kunci small { font-style: italic; color: #ffd970; opacity: .9; }

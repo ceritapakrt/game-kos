@@ -1,7 +1,8 @@
 // Efek suara dibuat langsung dengan Web Audio (tanpa file berlisensi).
+import { siapkanMusik, setMusik } from './musik.js';
 let ctx = null, master = null, nyala = true;
 
-export function setSuara(v) { nyala = v; }
+export function setSuara(v) { nyala = v; setMusik(v); }
 export function suaraNyala() { return nyala; }
 
 export function siapkan() {
@@ -12,6 +13,7 @@ export function siapkan() {
   master = ctx.createGain();
   master.gain.value = 0.5;
   master.connect(ctx.destination);
+  siapkanMusik(ctx, ctx.destination);
 }
 
 function nada(f, mulai, dur, { tipe = 'sine', vol = 0.3, ke = null, attack = 0.005 } = {}) {

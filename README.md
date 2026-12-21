@@ -8,6 +8,8 @@ Semua ada di `js/config.js`:
 - `produk.url` : link satu produk (misal Tantangan Hemat 30 Hari) yang tampil di layar akhir. Kosong = tidak tampil.
 - `episode.*` : link video per tema kartu (boleh kosong, otomatis pakai link kanal)
 - `ga4` : ID pengukuran Google Analytics 4 (contoh `G-ABC123XYZ`). Kosong = GA tidak dimuat.
+- `kodeRahasia` : daftar kode rahasia, satu per Short. Ganti `ISI-KODE-SHORT-1` dengan kode yang ditulis di komentar sematan Short. Kode berawalan `ISI-` diabaikan.
+- `shortTerbaru` : link Short terbaru, untuk tombol "Kirim ke Pak RT" dan ajakan cari kode. Kosong = kanal YouTube.
 
 Tombol yang link-nya kosong otomatis disembunyikan.
 
@@ -24,7 +26,7 @@ Kartu baru otomatis ikut diacak di Main Bebas, Tantangan Hari Ini, dan Akhir Bul
 
 ## Mode
 - **Tantangan Hari Ini:** kartu sama untuk semua orang hari itu, plus satu kondisi harian yang mengubah aturan (16 kondisi, di `js/kartu-baru.js` bagian `KONDISI`).
-- **Main Bebas:** kartu acak, tanpa kondisi.
+- **Main Bebas:** kartu acak, diawali Roda Nasib (keadaan awal acak, `NASIB` di `js/kartu-v12.js`). Kartu yang muncul di 2 permainan terakhir didahulukan paling belakang, jadi jarang berulang.
 - **Akhir Bulan Kering:** Rp100.000 untuk 14 hari. Terbuka setelah lolos sekali.
 - Di awal tiap permainan, pemain memilih 1 dari 3 jurus (`JURUS`). Jurus baru terbuka dari akhir cerita dan kisah yang dituntaskan.
 
@@ -32,11 +34,18 @@ Kartu baru otomatis ikut diacak di Main Bebas, Tantangan Hari Ini, dan Akhir Bul
 - `js/data.js` : 40 kartu dasar, akibat berantai, kenangan tokoh, 8 akhir cerita
 - `js/kartu-baru.js` : 5 kisah berantai (22 kartu), 10 kartu langka, 8 kartu biasa, kondisi harian, jurus
 - `js/kartu-tambahan.js` : kartu mingguan dari episode baru
+- `js/kartu-v12.js` : 40 kartu biasa v1.2, kartu Natal dan tahun baru (menurut tanggal perangkat, coba dengan `?uji_tgl=2026-12-24`), Kartu Emas Pak RT, kenangan lintas permainan, Roda Nasib, 2 akhir rahasia
+- `js/musik.js` : musik latar dari kode (santai hari 1-7, tegang 3 hari terakhir)
+- `js/cerita.js` : "Kisahmu versi Pak RT" di layar akhir
 - `js/engine.js` : aturan game (dipakai juga oleh simulasi)
 - `tools/simulasi.mjs` : simulasi ribuan permainan, jalankan `node tools/simulasi.mjs 5000`
 
 ## Event GA4
-`run_start` (mode, kondisi, jurus, sulit), `run_end` (ending, day, menang, mode, kondisi, jurus, sulit), `share` (jenis, cara, ending), `challenge_open`, `klik_akun`, `klik_episode`, `klik_produk`.
+`run_start` (mode, kondisi, jurus, sulit, nasib, emas, memori), `run_end` (ending, day, menang, mode, kondisi, jurus, sulit), `share` (jenis, cara, ending), `challenge_open`, `klik_akun`, `klik_episode`, `klik_produk`, `roda_putar`, `kode_tukar` (hasil), `kartu_emas_muncul`, `cerita_bagikan`, `kisah_kirim`, `coba_lagi`, `klik_kode_ajak`.
+
+## Akhir rahasia
+- **Penghuni Legendaris:** masukkan kode dari Short, terima Kartu Emas Pak RT (pilihan kiri, atau Jurus Nekat yang berhasil), lalu bertahan sampai gajian.
+- **Pertapa Tanggal Tua:** di hari 1-3 tolak semua tawaran makan (minimal 2 tawaran), lalu bertahan sampai gajian.
 
 ## Komik Kasus Kos (flipbook)
 Alamat: `/komik/` (kos.littlefindsbylia.my.id/komik). Gratis, untuk 13 tahun ke atas. Ditautkan dari game lewat tombol "Baca Kasus Kos" di menu utama dan layar akhir (event GA4 `klik_komik` dengan `dari: menu/akhir`).

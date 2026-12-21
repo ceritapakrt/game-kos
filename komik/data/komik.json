@@ -1,7 +1,7 @@
 {
  "versi": 1,
  "judul": "Kasus Kos",
- "diperbarui": "2026-12-21T03:42:39.448Z",
+ "diperbarui": "2026-12-21T03:56:44.378Z",
  "volume": [
   {
    "no": 1,
@@ -323,6 +323,51 @@
       }
      ],
      "sumber": "smxtxo360uir2:emxwphddjmz2b"
+    },
+    {
+     "id": "v01e08",
+     "no": 8,
+     "judul": "Kasus Air Gratis di Ruang Tunggu Bandara",
+     "teaser": "Botol mahal Pak Irit hilang di depan dispenser gratis, siapa pelakunya?",
+     "tanggal": "2026-12-21",
+     "rev": "mxwqts62",
+     "sampul": "vol-01/ep-08/sampul.jpg",
+     "halaman": [
+      {
+       "src": "vol-01/ep-08/01.jpg"
+      },
+      {
+       "src": "vol-01/ep-08/02.jpg"
+      },
+      {
+       "src": "vol-01/ep-08/03.jpg"
+      },
+      {
+       "src": "vol-01/ep-08/04.jpg"
+      },
+      {
+       "src": "vol-01/ep-08/05.jpg"
+      },
+      {
+       "src": "vol-01/ep-08/06.jpg"
+      },
+      {
+       "src": "vol-01/ep-08/07.jpg"
+      },
+      {
+       "src": "vol-01/ep-08/08.jpg"
+      },
+      {
+       "src": "vol-01/ep-08/09.jpg"
+      },
+      {
+       "src": "vol-01/ep-08/10.jpg"
+      },
+      {
+       "src": "vol-01/ep-08/11.jpg"
+      }
+     ],
+     "sumber": "smxtxo360uir2:emxwqd6nyccrt"
     }
    ],
    "sampul": "vol-01/sampul.jpg",

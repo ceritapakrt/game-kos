@@ -417,7 +417,7 @@ function tampilHasil(h, kartu) {
     promo.onclick = () => {
       ga('klik_episode', { tema: kartu.yt });
       const d = bonusYoutube(st);
-      if (d) { toast('Bonus nonton: +Rp5.000'); setTimeout(() => hud(st), 400); promo.textContent = '▶ Pak RT punya cerita soal ini di YouTube. Tonton'; }
+      if (d) { toast('Bonus nonton: +Rp5.000'); setTimeout(() => st && hud(st), 400); promo.textContent = '▶ Pak RT punya cerita soal ini di YouTube. Tonton'; }
     };
   }
   $('pilihan').hidden = true; $('lanjutBox').hidden = false;
@@ -546,7 +546,8 @@ function tampilAkhir() {
     $('hampirIsi').innerHTML = baris.join('');
     hb.hidden = false;
     $('hampirBar').style.width = '0%';
-    requestAnimationFrame(() => requestAnimationFrame(() => ($('hampirBar').style.width = Math.round(100 * (st.hariAkhir - 1) / st.hariMaks) + '%')));
+    const lebar = Math.round(100 * (st.hariAkhir - 1) / st.hariMaks) + '%';
+    requestAnimationFrame(() => requestAnimationFrame(() => ($('hampirBar').style.width = lebar)));
   } else hb.hidden = true;
   // Cerita hidupmu versi Pak RT
   $('ceritaBuka').textContent = cerita.buka;

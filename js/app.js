@@ -1,4 +1,4 @@
-import { TOKOH, LATAR, KARTU, HARI, HARI_SULIT, SAPAAN, AKHIR, URUTAN_AKHIR, URUTAN_DASAR, BUSUR, KONDISI, JURUS, NASIB } from './data.js';
+import { TOKOH, LATAR, KARTU, AKIBAT, HARI, HARI_SULIT, SAPAAN, AKHIR, URUTAN_AKHIR, URUTAN_DASAR, BUSUR, KONDISI, JURUS, NASIB } from './data.js';
 import { mulai, langkah, pilih, jalankanAkibat, bonusYoutube, julukan, skor, ATUR, kondisiHarian, kondisiById, jurusById, nasibById, kodeDek, bacaDek, TANGGAL_TUA, biasa } from './engine.js';
 import { CONFIG } from './config.js';
 import { siapkan, bunyi, getar, setSuara, suaraNyala } from './audio.js';
@@ -13,8 +13,9 @@ const tunggu = (ms) => new Promise((r) => setTimeout(r, ms));
 const KUNCI = 'kosTanggalTua.v1';
 let simpanLama = {};
 try { simpanLama = JSON.parse(localStorage.getItem(KUNCI) || '{}') || {}; } catch (e) { simpanLama = {}; }
-const simpan = Object.assign({ koleksi: {}, streak: 0, hariTerakhir: '', terbaik: {}, main: 0, suara: true, sapaan: false, lencana: {}, langkaLihat: [], kondisiLolos: [], pernahLolos: false,
-  terlihat: [], kodeDipakai: [], tiketEmas: 0, ingat: {} }, simpanLama);
+const AWAL = () => ({ koleksi: {}, streak: 0, hariTerakhir: '', terbaik: {}, main: 0, suara: true, sapaan: false, lencana: {}, langkaLihat: [], kondisiLolos: [], pernahLolos: false,
+  terlihat: [], kodeDipakai: [], tiketEmas: 0, ingat: {}, namaPemain: '', namaDitanya: false });
+const simpan = Object.assign(AWAL(), simpanLama);
 // Simpanan v1.0 tetap terbaca: siapa pun yang pernah dapat akhir menang dianggap pernah lolos.
 if (!simpan.pernahLolos && Object.keys(simpan.koleksi).some((id) => AKHIR[id] && AKHIR[id].menang)) simpan.pernahLolos = true;
 const tulis = () => { try { localStorage.setItem(KUNCI, JSON.stringify(simpan)); } catch (e) { /* penuh */ } };
@@ -141,6 +142,7 @@ const pakaiRoda = (mode) => mode === 'bebas' || mode === 'sulit';
 
 function mulaiMain(mode) {
   siapkan();
+  if (!simpan.namaDitanya) return bukaProfil(true, () => mulaiMain(mode));
   if (pakaiRoda(mode)) return bukaRoda(mode);
   nasibPilihan = null;
   pilihJurus(mode);
@@ -252,6 +254,7 @@ function catatIngatan() {
 }
 
 function mulaiRun(mode, jurusId, nasibId) {
+  buangRun();
   let seed, sulit = mode === 'sulit';
   if (mode === 'harian') seed = 'harian-' + tanggalWITA();
   else if (mode === 'teman') { seed = tantanganTeman.seed; sulit = tantanganTeman.sulit; }
@@ -268,12 +271,59 @@ function mulaiRun(mode, jurusId, nasibId) {
   mainTerakhir = { mode, jurus: jurusId, nasib: nasibId };
   saldoTampil = st.saldo;
   ga('run_start', { mode, kondisi: st.kondisi || '', jurus: jurusId, sulit, nasib: st.nasib || '', emas, memori: memori || '' });
-  const jr = jurusById(jurusId), ns = nasibById(st.nasib);
-  $('hudKondisi').textContent = [kd ? `${kd.ikon} ${kd.nama}` : sulit ? '🏜️ Akhir Bulan Kering' : '', ns ? `${ns.ikon} ${ns.nama}` : '', st.tanggalTua ? `${TANGGAL_TUA.ikon} ${TANGGAL_TUA.nama}` : '', jr ? `${jr.ikon} ${jr.nama}` : ''].filter(Boolean).join(' · ');
+  aturHudKondisi();
   tampil('layarGame'); hud(st, false);
   mainkan('santai');
+  pasangJebakan();
   if (st.tanggalTua && !simpan.infoTua) { simpan.infoTua = true; tulis(); toast('📅 Hari ini memang tanggal tua. Semua 10% lebih mahal.', 3200); }
   if (!simpan.sapaan) sapaan(0); else lanjut();
+}
+
+function aturHudKondisi() {
+  const kd = infoKondisi(st.mode) || kondisiById(st.kondisi), jr = jurusById(st.jurus), ns = nasibById(st.nasib);
+  $('hudKondisi').textContent = [kd ? `${kd.ikon} ${kd.nama}` : st.sulit ? '🏜️ Akhir Bulan Kering' : '', ns ? `${ns.ikon} ${ns.nama}` : '', st.tanggalTua ? `${TANGGAL_TUA.ikon} ${TANGGAL_TUA.nama}` : '', jr ? `${jr.ikon} ${jr.nama}` : ''].filter(Boolean).join(' · ');
+}
+
+// ---------- Ronde tersimpan otomatis ----------
+// Seluruh keadaan permainan berupa data biasa, jadi bisa disimpan utuh setelah tiap langkah.
+const KUNCI_RUN = 'kosTanggalTua.run';
+function simpanRun(tunda) {
+  if (!st) return;
+  try { localStorage.setItem(KUNCI_RUN, JSON.stringify({ v: 1, st, tunda, mainTerakhir, teman: st.mode === 'teman' ? tantanganTeman : null, waktu: Date.now() })); } catch (e) { /* penuh */ }
+}
+function bacaRun() {
+  try {
+    const r = JSON.parse(localStorage.getItem(KUNCI_RUN) || 'null');
+    if (!r || r.v !== 1 || !r.st || !Array.isArray(r.st.dek) || !r.tunda) return null;
+    if (r.st.mode === 'teman' && !r.teman) return null;
+    return r;
+  } catch (e) { return null; }
+}
+const hapusRun = () => { try { localStorage.removeItem(KUNCI_RUN); } catch (e) { /* abaikan */ } };
+// Ronde lama ditinggal untuk ronde baru: Kartu Emas yang belum muncul dikembalikan.
+function buangRun() {
+  const r = bacaRun();
+  if (r && r.st.dek.includes(900) && !r.st.log.some((e) => e.id === 900)) { simpan.tiketEmas = (simpan.tiketEmas || 0) + 1; tulis(); }
+  hapusRun();
+}
+function lanjutkanRun() {
+  const r = bacaRun();
+  if (!r) { menu(); return; }
+  st = r.st; mainTerakhir = r.mainTerakhir || { mode: st.mode };
+  if (r.teman) tantanganTeman = r.teman;
+  if (!st.dilihat) st.dilihat = [];
+  saldoTampil = st.saldo;
+  aturHudKondisi();
+  tampil('layarGame'); hud(st, false);
+  mainkan(st.hari >= st.hariMaks - 2 ? 'tegang' : 'santai');
+  pasangJebakan();
+  ga('run_lanjut', { mode: st.mode, hari: st.hari });
+  const t = r.tunda;
+  const kk = t.j === 'kartu' && KARTU.find((k) => k.id === t.id);
+  if (kk) return tampilKartu(kk);
+  if (t.j === 'akibat' && AKIBAT[t.id]) return tampilAkibat({ jenis: 'akibat', id: t.id, akibat: AKIBAT[t.id] });
+  if (t.j === 'hari' && t.ev) return tampilHari(t.ev);
+  lanjut();
 }
 
 function sapaan(i) {
@@ -308,6 +358,7 @@ function tampilHari(ev) {
   let lewat = false;
   const tutup = () => { if (lewat) return; lewat = true; tutupOverlay('layarHari'); if (ev.mati) tampilAkhir(); else lanjut(); };
   $('layarHari').onclick = () => { bunyi('tap'); tutup(); };
+  simpanRun({ j: 'hari', ev });
 }
 
 // Kalimat hari 1 untuk penghuni yang kembali: kos ingat permainan sebelumnya.
@@ -362,6 +413,7 @@ function tampilKartu(k) {
   $('pilX').querySelector('.lbl').textContent = k.x.l;
   $('pilihan').hidden = false; $('pilihan').classList.remove('mati'); $('lanjutBox').hidden = true;
   terkunci = false;
+  simpanRun({ j: 'kartu', id: k.id });
 }
 
 function tampilAkibat(ev) {
@@ -377,6 +429,7 @@ function tampilAkibat(ev) {
     const h = jalankanAkibat(st, ev.id);
     tampilHasil(h, null);
   };
+  simpanRun({ j: 'akibat', id: ev.id });
 }
 
 function chip(d) {
@@ -417,12 +470,13 @@ function tampilHasil(h, kartu) {
     promo.onclick = () => {
       ga('klik_episode', { tema: kartu.yt });
       const d = bonusYoutube(st);
-      if (d) { toast('Bonus nonton: +Rp5.000'); setTimeout(() => st && hud(st), 400); promo.textContent = '▶ Pak RT punya cerita soal ini di YouTube. Tonton'; }
+      if (d) { toast('Bonus nonton: +Rp5.000'); setTimeout(() => st && hud(st), 400); promo.textContent = '▶ Pak RT punya cerita soal ini di YouTube. Tonton'; simpanRun({ j: 'lanjut' }); }
     };
   }
   $('pilihan').hidden = true; $('lanjutBox').hidden = false;
   $('tblLanjut').textContent = st.selesai ? 'Lihat akhir cerita ▶' : 'Lanjut ▶';
   $('tblLanjut').onclick = () => { bunyi('tap'); lanjut(); };
+  simpanRun({ j: 'lanjut' });
 }
 
 function putuskan(kunci) {
@@ -503,6 +557,7 @@ function catatLencana() {
 }
 
 function tampilAkhir() {
+  hapusRun();
   const a = AKHIR[st.akhir], menang = !!a.menang;
   const baru = !simpan.koleksi[st.akhir];
   simpan.koleksi[st.akhir] = (simpan.koleksi[st.akhir] || 0) + 1;
@@ -517,7 +572,7 @@ function tampilAkhir() {
   const emasBalik = st.dek.includes(900) && !st.log.some((e) => e.id === 900);
   if (emasBalik) simpan.tiketEmas = (simpan.tiketEmas || 0) + 1;
   tulis();
-  cerita = buatCerita(st);
+  cerita = buatCerita(st, simpan.namaPemain);
   ga('run_end', { ending: st.akhir, day: Math.min(st.hariAkhir, st.hariMaks), menang, mode: st.mode, kondisi: st.kondisi || '', jurus: st.jurus || '', sulit: st.sulit });
   setLatar(a.l);
   $('akhirBadge').textContent = menang ? 'AKHIR CERITA' : 'GAME OVER';
@@ -550,6 +605,7 @@ function tampilAkhir() {
     requestAnimationFrame(() => requestAnimationFrame(() => ($('hampirBar').style.width = lebar)));
   } else hb.hidden = true;
   // Cerita hidupmu versi Pak RT
+  $('ceritaJudul').textContent = '📜 ' + cerita.judul;
   $('ceritaBuka').textContent = cerita.buka;
   $('ceritaList').innerHTML = cerita.baris.map((b) => `<li>${esc(b)}</li>`).join('');
   $('ceritaTutup').textContent = cerita.tutup;
@@ -573,6 +629,7 @@ function tampilAkhir() {
   if (CONFIG.produk && CONFIG.produk.url) { pr.hidden = false; pr.href = CONFIG.produk.url; pr.textContent = CONFIG.produk.teks + ' ▶'; pr.onclick = () => ga('klik_produk', { ending: st.akhir }); }
   else pr.hidden = true;
   tampil('layarAkhir'); $('layarAkhir').scrollTop = 0;
+  aturPasang();
   const jenisStinger = a.emas ? 'emas' : a.rahasia ? 'rahasia' : menang ? 'menang' : 'kalah';
   stinger(jenisStinger); getar(menang ? [20, 60, 20] : 80);
   setTimeout(() => bunyi('meong'), 1400);
@@ -613,7 +670,7 @@ $('tblBagikan').onclick = async () => {
   bunyi('tap');
   const a = AKHIR[st.akhir];
   try {
-    const cv = await buatKartuHasil({ latar: a.l, tokoh: `${a.t}-${a.e}`, judul: a.judul, julukan: julukan(st), menang: !!a.menang, emas: !!a.emas, hari: st.hariAkhir, hariMaks: st.hariMaks, saldo: st.saldo, kenyang: st.kenyang, nama: st.nama,
+    const cv = await buatKartuHasil({ pemain: simpan.namaPemain, latar: a.l, tokoh: `${a.t}-${a.e}`, judul: a.judul, julukan: julukan(st), menang: !!a.menang, emas: !!a.emas, hari: st.hariAkhir, hariMaks: st.hariMaks, saldo: st.saldo, kenyang: st.kenyang, nama: st.nama,
       label: a.emas ? '🔑 Dibuka dengan Kode Rahasia Pak RT' : st.sulit ? '🏜️ Mode Akhir Bulan Kering' : st.kondisi ? `${kondisiById(st.kondisi).ikon} Kondisi hari ini: ${kondisiById(st.kondisi).nama}` : '' });
     const hasil = await bagikanGambar(cv, teksAjak(), tautanTantangan());
     if (hasil === 'unduh') toast('Gambar tersimpan. Unggah ke story ya!');
@@ -653,15 +710,24 @@ $('tblCobaLagi').onclick = () => {
 };
 $('tblUlang').onclick = () => { bunyi('tap'); mulaiMain(st.mode); };
 $('tblKeMenu').onclick = () => { bunyi('tap'); menu(); };
-let keluarSiap = 0;
-$('tblKeluar').onclick = () => {
-  if (Date.now() - keluarSiap < 2500) {
-    keluarSiap = 0; catatTerlihat();
-    if (st && st.dek.includes(900) && !st.log.some((e) => e.id === 900)) { simpan.tiketEmas = (simpan.tiketEmas || 0) + 1; tulis(); }
-    menu(); return;
+// Keluar: ronde tetap tersimpan dan bisa dilanjutkan dari menu.
+function bukaKeluar() { bunyi('tap'); $('layarKeluar').classList.add('aktif'); }
+$('tblKeluar').onclick = bukaKeluar;
+$('tblTetapMain').onclick = () => { bunyi('tap'); tutupOverlay('layarKeluar'); };
+$('tblYaKeluar').onclick = () => { bunyi('tap'); ga('run_keluar', { mode: st ? st.mode : '', hari: st ? st.hari : 0 }); menu(); };
+
+// Tombol kembali di HP: saat bermain, tanya dulu sebelum keluar.
+let abaikanPop = 0;
+function pasangJebakan() { if (history.state && history.state.kos) return; try { history.pushState({ kos: 1 }, ''); } catch (e) { /* abaikan */ } }
+function lepasJebakan() { if (history.state && history.state.kos) { abaikanPop++; history.back(); } }
+window.addEventListener('popstate', () => {
+  if (abaikanPop) { abaikanPop--; return; }
+  if ($('layarAkhir').classList.contains('aktif')) { menu(); return; }
+  if (st && $('layarGame').classList.contains('aktif')) {
+    if ($('layarKeluar').classList.contains('aktif')) { menu(); return; } // kembali dua kali = keluar
+    pasangJebakan(); bukaKeluar();
   }
-  keluarSiap = Date.now(); toast('Ketuk sekali lagi untuk keluar. Permainan ini tidak disimpan.', 2500);
-};
+});
 
 // ---------- Koleksi ----------
 function tampilKoleksi() {
@@ -690,7 +756,16 @@ $('tblTutupKoleksi').onclick = () => { bunyi('tap'); tutupOverlay('layarKoleksi'
 // ---------- Menu ----------
 function menu() {
   st = null; setLatar('teras'); tampil('layarMenu');
+  lepasJebakan();
   mainkan('santai');
+  const r = bacaRun();
+  $('tblLanjutkan').hidden = !r;
+  if (r) {
+    const nm = { harian: 'Tantangan Hari Ini', bebas: 'Main Bebas', sulit: 'Akhir Bulan Kering', teman: 'Tantangan Teman' }[r.st.mode] || 'Permainan';
+    $('tblLanjutkan').innerHTML = `▶ Lanjutkan permainan<small>${nm}, Hari ${Math.max(1, r.st.hari)}/${r.st.hariMaks}</small>`;
+  }
+  $('tblProfil').textContent = simpan.namaPemain ? '👤 ' + simpan.namaPemain : '👤';
+  aturPasang();
   $('jmlKoleksi').textContent = `(${Object.keys(simpan.koleksi).length}/${URUTAN_AKHIR.length})`;
   $('tblKode').textContent = simpan.tiketEmas > 0 ? '✨ Kartu Emas siap' : '🔑 Kode Pak RT';
   $('tblKode').classList.toggle('ada', simpan.tiketEmas > 0);
@@ -719,6 +794,7 @@ function menu() {
   } else { b.hidden = true; $('tblHarian').dataset.mode = 'harian'; }
 }
 $('tblHarian').onclick = () => { bunyi('tap'); mulaiMain($('tblHarian').dataset.mode || 'harian'); };
+$('tblLanjutkan').onclick = () => { bunyi('tap'); siapkan(); lanjutkanRun(); };
 $('tblBebas').onclick = () => { bunyi('tap'); mulaiMain('bebas'); };
 $('tblSulit').onclick = () => { if (!simpan.pernahLolos) return; bunyi('tap'); mulaiMain('sulit'); };
 function gantiSuara() {
@@ -756,6 +832,80 @@ $('tblPakaiKode').onclick = () => {
 $('inputKode').addEventListener('keydown', (e) => { if (e.key === 'Enter') $('tblPakaiKode').click(); });
 $('kodeTonton').addEventListener('click', () => ga('klik_kode_ajak', { dari: 'kode' }));
 $('tblTutupKode').onclick = () => { bunyi('tap'); tutupOverlay('layarKode'); };
+
+// ---------- Nama pemain & hapus data ----------
+const rapikanNama = (t) => String(t || '').replace(/[<>"&]/g, '').replace(/\s+/g, ' ').trim().slice(0, 16);
+let setelahProfil = null;
+function bukaProfil(awal, lalu) {
+  setelahProfil = lalu || null;
+  $('profilJudul').textContent = awal ? 'Siapa namamu?' : 'Namamu di kos';
+  $('profilSub').textContent = awal ? 'Pak RT mencatat nama penghuni baru. Namamu muncul di kisah versi Pak RT dan di kartu hasil yang kamu bagikan.'
+    : 'Namamu muncul di kisah versi Pak RT dan di kartu hasil. Kosongkan kalau tidak mau memakai nama.';
+  $('inputNama').value = simpan.namaPemain || '';
+  $('tblLewatiNama').textContent = awal ? 'Lewati' : 'Kembali';
+  $('profilReset').hidden = awal;
+  $('tblReset').classList.remove('yakin'); $('tblReset').textContent = 'Hapus semua data game';
+  $('layarProfil').classList.add('aktif'); $('layarProfil').scrollTop = 0;
+}
+function tutupProfil() {
+  simpan.namaDitanya = true; tulis();
+  tutupOverlay('layarProfil');
+  $('tblProfil').textContent = simpan.namaPemain ? '👤 ' + simpan.namaPemain : '👤';
+  const lalu = setelahProfil; setelahProfil = null;
+  if (lalu) lalu();
+}
+$('tblProfil').onclick = () => { bunyi('tap'); bukaProfil(false); };
+$('tblSimpanNama').onclick = () => {
+  bunyi('tap');
+  const lama = simpan.namaPemain;
+  simpan.namaPemain = rapikanNama($('inputNama').value);
+  if (simpan.namaPemain && simpan.namaPemain !== lama) { toast(`Pak RT mencatat: ${simpan.namaPemain}`); ga('nama_isi', {}); }
+  tutupProfil();
+};
+$('inputNama').addEventListener('keydown', (e) => { if (e.key === 'Enter') $('tblSimpanNama').click(); });
+$('tblLewatiNama').onclick = () => { bunyi('tap'); tutupProfil(); };
+let resetSiap = 0;
+$('tblReset').onclick = () => {
+  const b = $('tblReset');
+  if (Date.now() - resetSiap > 5000) {
+    resetSiap = Date.now(); b.classList.add('yakin'); b.textContent = 'Yakin? Ketuk sekali lagi untuk menghapus';
+    bunyi('gagal'); getar(30);
+    clearTimeout(b._t); b._t = setTimeout(() => { b.classList.remove('yakin'); b.textContent = 'Hapus semua data game'; }, 5000);
+    return;
+  }
+  resetSiap = 0; clearTimeout(b._t);
+  const tetap = { suara: simpan.suara, namaPemain: simpan.namaPemain, namaDitanya: simpan.namaDitanya, kodeDipakai: simpan.kodeDipakai, tiketEmas: simpan.tiketEmas, infoTua: simpan.infoTua };
+  for (const k of Object.keys(simpan)) delete simpan[k];
+  Object.assign(simpan, AWAL(), tetap);
+  hapusRun(); tulis();
+  ga('data_reset', {});
+  setelahProfil = null; tutupOverlay('layarProfil');
+  menu(); toast('Semua data game dihapus. Selamat datang lagi, penghuni baru!', 3000);
+};
+
+// ---------- Pasang di HP ----------
+let promptPasang = null;
+const sudahTerpasang = () => (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true;
+const iOS = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+// Muncul setelah pemain menamatkan satu ronde, dan hilang kalau game sudah terpasang.
+function aturPasang() {
+  const ok = !sudahTerpasang() && simpan.main > 0 && (!!promptPasang || iOS);
+  $('tblPasang').hidden = !ok; $('tblPasangAkhir').hidden = !ok;
+}
+window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); promptPasang = e; aturPasang(); });
+window.addEventListener('appinstalled', () => { promptPasang = null; aturPasang(); ga('pasang', { hasil: 'terpasang' }); });
+async function pasang(dari) {
+  bunyi('tap');
+  if (promptPasang) {
+    const p = promptPasang;
+    p.prompt();
+    try { const r = await p.userChoice; ga('pasang', { hasil: r.outcome, dari }); if (r.outcome === 'accepted') promptPasang = null; } catch (e) { /* abaikan */ }
+    aturPasang();
+  } else if (iOS) { $('layarPasang').classList.add('aktif'); ga('pasang', { hasil: 'petunjuk_ios', dari }); }
+}
+$('tblPasang').onclick = () => pasang('menu');
+$('tblPasangAkhir').onclick = () => pasang('akhir');
+$('tblTutupPasang').onclick = () => { bunyi('tap'); tutupOverlay('layarPasang'); };
 
 // ---------- Mulai ----------
 function bacaTantangan() {

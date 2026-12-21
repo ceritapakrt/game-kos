@@ -38,7 +38,7 @@ export async function buatKartuHasil(h) {
   c.fillStyle = '#FFF6E5'; c.font = `700 40px ${FONT}`; c.fillText('Bertahan Sampai Gajian', W / 2, 190);
   if (h.label) { c.fillStyle = '#FFB547'; c.font = `800 36px ${FONT}`; c.fillText(h.label, W / 2, 245, 980); }
   // julukan
-  c.font = `600 42px ${FONT}`; c.fillStyle = '#FFF6E5'; c.fillText('Julukanku di kos:', W / 2, 315);
+  c.font = `600 42px ${FONT}`; c.fillStyle = '#FFF6E5'; c.fillText(h.pemain ? `Julukan ${h.pemain} di kos:` : 'Julukanku di kos:', W / 2, 315, 980);
   c.save(); c.translate(W / 2, 405); c.rotate(-0.04);
   c.font = `900 96px ${FONT}`;
   const lj = Math.min(980, c.measureText(h.julukan).width + 90);

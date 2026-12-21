@@ -34,6 +34,7 @@
     <div class="menu-atas">
       <span class="lencana13">13+ <small>untuk 13 tahun ke atas</small></span>
       <div class="menu-kanan">
+        <button id="tblProfil" class="pil-profil" aria-label="Nama dan data">👤</button>
         <button id="tblKode" class="pil-kode">🔑 Kode Pak RT</button>
         <button id="tblSuara" class="ikon-btn" aria-label="Suara">🔊</button>
       </div>
@@ -48,6 +49,7 @@
     <div class="menu-tombol">
       <div id="infoStreak" class="info-streak"></div>
       <div id="kondisiHari" class="kondisi-hari" hidden></div>
+      <button id="tblLanjutkan" class="btn lanjutkan" hidden></button>
       <button id="tblHarian" class="btn utama">Tantangan Hari Ini</button>
       <div class="baris2">
         <button id="tblBebas" class="btn">Main Bebas</button>
@@ -57,6 +59,7 @@
         <button id="tblKoleksi" class="btn tipis">Koleksi Akhir <span id="jmlKoleksi"></span></button>
         <a id="tblKomik" class="btn komik" href="komik/" data-komik="menu">📖 Baca Kasus Kos</a>
       </div>
+      <button id="tblPasang" class="btn pasang" hidden>📲 Pasang di HP: main tanpa cari link lagi</button>
     </div>
     <div class="menu-sosmed">
       <div class="sosmed-label">Ikuti Kos Tanggal Tua</div>
@@ -155,7 +158,7 @@
       <div class="akhir-banding" id="akhirBanding" hidden></div>
       <div class="akhir-koleksi" id="akhirKoleksi"></div>
       <div class="cerita" id="ceritaBox">
-        <div class="cerita-judul">📜 Kisahmu versi Pak RT</div>
+        <div class="cerita-judul" id="ceritaJudul">📜 Kisahmu versi Pak RT</div>
         <p class="cerita-buka" id="ceritaBuka"></p>
         <ul class="cerita-list" id="ceritaList"></ul>
         <p class="cerita-tutup" id="ceritaTutup"></p>
@@ -174,6 +177,7 @@
           <button class="btn tipis" id="tblKeMenu">Menu</button>
         </div>
         <a class="btn komik" href="komik/" data-komik="akhir">📖 Baca komik Kasus Kos</a>
+        <button id="tblPasangAkhir" class="btn pasang" hidden>📲 Pasang di HP: main lagi besok tanpa cari link</button>
       </div>
       <a id="promoProduk" class="promo-produk" target="_blank" rel="noopener" hidden></a>
       <a class="kode-ajak" id="kodeAjak" target="_blank" rel="noopener">🔑 Tiap Short baru Kos Tanggal Tua membawa <b>kode rahasia Pak RT</b>. Tonton sampai habis, masukkan kodenya di menu, buka Kartu Emas.</a>
@@ -243,6 +247,49 @@
       <div class="kode-pesan" id="kodePesan" hidden></div>
       <a class="btn yt-btn" id="kodeTonton" target="_blank" rel="noopener">▶ Cari kodenya di YouTube</a>
       <button class="btn tipis" id="tblTutupKode">Kembali</button>
+    </div>
+  </section>
+
+  <!-- NAMA & DATA -->
+  <section id="layarProfil" class="layar overlay gulir">
+    <div class="kode-isi">
+      <img src="aset/tokoh/pakrt-santai.webp" alt="" class="jurus-kucing">
+      <h2 id="profilJudul">Siapa namamu?</h2>
+      <p class="jurus-sub" id="profilSub">Pak RT mencatat nama penghuni baru. Namamu muncul di kisah versi Pak RT dan di kartu hasil yang kamu bagikan.</p>
+      <input id="inputNama" class="input-kode input-nama" maxlength="16" autocomplete="nickname" spellcheck="false" placeholder="Nama panggilan">
+      <button class="btn utama" id="tblSimpanNama">Simpan</button>
+      <button class="btn tipis" id="tblLewatiNama">Lewati</button>
+      <div class="profil-reset" id="profilReset">
+        <h3>Mulai dari nol</h3>
+        <p>Menghapus koleksi akhir cerita, lencana, jurus, streak, skor, dan permainan yang tersimpan di HP ini. Nama, pengaturan suara, dan kode yang sudah dipakai tetap tercatat.</p>
+        <button class="btn bahaya" id="tblReset">Hapus semua data game</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- KONFIRMASI KELUAR -->
+  <section id="layarKeluar" class="layar overlay">
+    <div class="kode-isi">
+      <img src="aset/tokoh/pakrt-kaget.webp" alt="" class="jurus-kucing">
+      <h2>Keluar dari permainan?</h2>
+      <p class="jurus-sub">Tenang, ronde ini tersimpan. Kamu bisa melanjutkannya dari menu kapan saja.</p>
+      <button class="btn utama" id="tblTetapMain">Lanjut main</button>
+      <button class="btn tipis" id="tblYaKeluar">Keluar ke menu</button>
+    </div>
+  </section>
+
+  <!-- PETUNJUK PASANG DI IPHONE -->
+  <section id="layarPasang" class="layar overlay gulir">
+    <div class="kode-isi">
+      <img src="aset/tokoh/pakrt-santai.webp" alt="" class="jurus-kucing">
+      <h2>Pasang di iPhone</h2>
+      <p class="jurus-sub">Tiga ketukan, lalu Kos Tanggal Tua ada di layar HP-mu seperti aplikasi.</p>
+      <ol class="langkah-pasang">
+        <li><span class="ikon-ios"><svg viewBox="0 0 24 24"><path d="M12 3v12M7.5 7.5 12 3l4.5 4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 10H6a1 1 0 0 0-1 1v9a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-9a1 1 0 0 0-1-1h-2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span><div>Ketuk tombol <b>Bagikan</b> di bilah bawah Safari (atau di samping alamat situs).</div></li>
+        <li><span class="ikon-ios"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 8v8M8 12h8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span><div>Gulir ke bawah, pilih <b>Tambahkan ke Layar Utama</b>.</div></li>
+        <li><span class="ikon-ios teks">Tambah</span><div>Ketuk <b>Tambah</b> di pojok kanan atas. Selesai!</div></li>
+      </ol>
+      <button class="btn utama" id="tblTutupPasang">Oke, mengerti</button>
     </div>
   </section>
 

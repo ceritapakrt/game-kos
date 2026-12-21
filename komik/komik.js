@@ -67,47 +67,74 @@ function statusBaca(e) {
   const baru = e.tanggal && (Date.now() - new Date(e.tanggal + 'T00:00:00').getTime()) < 7 * 864e5;
   return baru ? { kelas: '', teks: 'Baru', p: 0 } : null;
 }
+// Rak: sampul tiap volume. Ketuk sampul → halaman volume berisi daftar episodenya.
+const sampulVol = (v) => v.sampul ? v.sampul + (v.rev ? '?r=' + encodeURIComponent(v.rev) : '') : urlGbr(v.episode[0], v.episode[0].sampul || v.episode[0].halaman[0].src);
+const bonusVol = (v) => v.episode.reduce((n, e) => n + e.halaman.filter((h) => h.bonus).length, 0);
+function statusVol(v) {
+  const selesai = v.episode.filter((e) => baca('selesai_' + e.id, false)).length;
+  if (selesai === v.episode.length) return { kelas: 'selesai', teks: 'Tamat ✓' };
+  if (selesai || v.episode.some((e) => baca('hal_' + e.id, 0) > 0)) return { kelas: 'lanjut', teks: `${selesai}/${v.episode.length} dibaca` };
+  const baru = v.episode.some((e) => e.tanggal && (Date.now() - new Date(e.tanggal + 'T00:00:00').getTime()) < 7 * 864e5);
+  return baru ? { kelas: '', teks: 'Baru' } : null;
+}
+function kartuEp(e) {
+  const st = statusBaca(e), b = e.halaman.filter((h) => h.bonus).length;
+  return `<a class="kartu-ep" href="#${esc(e.id)}" data-ep="${esc(e.id)}">
+    <div class="gbr"><img loading="lazy" src="${esc(urlGbr(e, e.sampul || e.halaman[0].src))}" alt="Sampul episode ${nn(e.no)}">
+      <span class="no">Ep ${nn(e.no)}</span>${st ? `<span class="tanda ${st.kelas}">${st.teks}</span>` : ''}
+      ${st && st.p > 0 ? `<div class="jalur-kecil"><i style="width:${Math.round(st.p * 100)}%"></i></div>` : ''}</div>
+    <div class="teks"><div class="judul">${esc(e.judul || 'Episode ' + nn(e.no))}</div>
+      ${e.teaser ? `<div class="teaser">${esc(e.teaser)}</div>` : ''}
+      ${b ? `<span class="bonus">+${b} halaman bonus</span>` : ''}</div></a>`;
+}
+let VOL = null; // volume yang sedang dibuka (null = rak)
 function gambarPerpus() {
   const wadah = $('isiPerpus');
   $('ikutiPerpus').innerHTML = ikuti();
+  $('lompatVol').hidden = true;
+  document.querySelector('.sampul-situs').hidden = !!VOL;
   if (!DATA.volume.length) {
-    $('lompatVol').hidden = true;
     wadah.innerHTML = `<div class="kosong"><img src="../aset/tokoh/pakrt-santai.webp" alt="Pak RT, kucing oranye">
       <p><b>Kasus pertama sedang ditulis.</b><br>Sambil menunggu, coba bertahan sampai gajian.</p>
       <a class="btn utama" href="../" data-game="kosong">🎮 Main game</a></div>`;
     return;
   }
-  const lompat = $('lompatVol');
-  lompat.hidden = DATA.volume.length < 2;
-  lompat.innerHTML = DATA.volume.map((v) => `<a href="#vol-${nn(v.no)}" data-lompat="${v.no}">Vol ${nn(v.no)}</a>`).join('');
-  wadah.innerHTML = DATA.volume.map((v) => {
-    const bonus = v.episode.reduce((n, e) => n + e.halaman.filter((h) => h.bonus).length, 0);
-    return `<section class="volume" id="vol-${nn(v.no)}">
-      <div class="vol-kepala"><span class="nomor">Volume ${nn(v.no)}</span>${v.judul ? `<h2>${esc(v.judul)}</h2>` : ''}${v.genre ? `<span class="genre">${esc(v.genre)}</span>` : ''}
-        <span class="info">${v.episode.length} episode${bonus ? ` · ${bonus} halaman bonus` : ''}</span></div>
-      ${v.deskripsi ? `<p class="ket">${esc(v.deskripsi)}</p>` : ''}
-      <div class="grid-ep">${v.episode.map((e) => {
-        const st = statusBaca(e), b = e.halaman.filter((h) => h.bonus).length;
-        return `<a class="kartu-ep" href="#${esc(e.id)}" data-ep="${esc(e.id)}">
-          <div class="gbr"><img loading="lazy" src="${esc(urlGbr(e, e.sampul || e.halaman[0].src))}" alt="Sampul episode ${nn(e.no)}">
-            <span class="no">Ep ${nn(e.no)}</span>${st ? `<span class="tanda ${st.kelas}">${st.teks}</span>` : ''}
-            ${st && st.p > 0 ? `<div class="jalur-kecil"><i style="width:${Math.round(st.p * 100)}%"></i></div>` : ''}</div>
-          <div class="teks"><div class="judul">${esc(e.judul || 'Episode ' + nn(e.no))}</div>
-            ${e.teaser ? `<div class="teaser">${esc(e.teaser)}</div>` : ''}
-            ${b ? `<span class="bonus">+${b} halaman bonus</span>` : ''}</div></a>`;
-      }).join('')}</div></section>`;
-  }).join('');
-  lompat.querySelectorAll('[data-lompat]').forEach((a) => a.addEventListener('click', (ev) => {
-    ev.preventDefault(); document.getElementById('vol-' + nn(a.dataset.lompat)).scrollIntoView({ behavior: kurangGerak ? 'auto' : 'smooth' });
-  }));
+  if (VOL) {
+    const v = VOL, bonus = bonusVol(v);
+    wadah.innerHTML = `<section class="hal-volume">
+      <a class="ke-rak" href="#" data-rak="1">◀ Rak komik</a>
+      <div class="vol-atas">
+        <img class="vol-sampul-besar" src="${esc(sampulVol(v))}" alt="Sampul Volume ${nn(v.no)}">
+        <div class="vol-info">
+          <span class="nomor">Volume ${nn(v.no)}</span>
+          <h2>${esc(v.judul || 'Volume ' + nn(v.no))}</h2>
+          ${v.genre ? `<span class="genre">${esc(v.genre)}</span>` : ''}
+          <span class="info">${v.episode.length} episode${bonus ? ` · ${bonus} halaman bonus` : ''}</span>
+          ${v.deskripsi ? `<p class="ket">${esc(v.deskripsi)}</p>` : ''}
+          <a class="btn utama mulai-vol" href="#${esc((v.episode.find((e) => !baca('selesai_' + e.id, false)) || v.episode[0]).id)}" data-ep="1">${v.episode.some((e) => baca('selesai_' + e.id, false) || baca('hal_' + e.id, 0) > 0) ? '▶ Lanjut baca' : '▶ Mulai baca'}</a>
+        </div>
+      </div>
+      <h3 class="judul-daftar">Daftar episode</h3>
+      <div class="grid-ep">${v.episode.map(kartuEp).join('')}</div>
+    </section>`;
+    return;
+  }
+  wadah.innerHTML = `<h2 class="judul-rak">Rak komik</h2><div class="rak">${DATA.volume.map((v) => {
+    const st = statusVol(v), bonus = bonusVol(v);
+    return `<a class="kartu-vol" href="#vol-${nn(v.no)}" data-vol="${v.no}">
+      <div class="gbr"><img loading="lazy" src="${esc(sampulVol(v))}" alt="Sampul Volume ${nn(v.no)}">
+        <span class="no">Vol ${nn(v.no)}</span>${st ? `<span class="tanda ${st.kelas}">${st.teks}</span>` : ''}</div>
+      <div class="teks"><div class="judul">${esc(v.judul || 'Volume ' + nn(v.no))}</div>
+        <div class="meta">${v.genre ? `<span class="genre">${esc(v.genre)}</span>` : ''}<span>${v.episode.length} episode${bonus ? ` · +${bonus} bonus` : ''}</span></div></div></a>`;
+  }).join('')}</div>`;
 }
-// tandai volume yang sedang terlihat di bilah lompat
-addEventListener('scroll', () => {
-  if (!DATA || DATA.volume.length < 2) return;
-  let aktif = DATA.volume[0].no;
-  for (const v of DATA.volume) { const el = document.getElementById('vol-' + nn(v.no)); if (el && el.getBoundingClientRect().top < 120) aktif = v.no; }
-  document.querySelectorAll('[data-lompat]').forEach((a) => a.classList.toggle('aktif', +a.dataset.lompat === aktif));
-}, { passive: true });
+$('isiPerpus').addEventListener('click', (e) => {
+  const a = e.target.closest('[data-rak]'); if (!a) return;
+  e.preventDefault();
+  if (dariRak) { dariRak = false; history.back(); } else { history.replaceState(null, '', location.pathname + location.search); rute(); }
+});
+let dariRak = false;
+document.addEventListener('click', (e) => { const v = e.target.closest('[data-vol]'); if (v) { dariRak = true; ga('komik_volume', { volume: +v.dataset.vol }); } });
 
 // ---------- Suara balik halaman (Web Audio, tanpa file) ----------
 let actx = null, suara = baca('suara', false);
@@ -287,20 +314,28 @@ function buka(ep, halAwal) {
 }
 function tutup() {
   if (dariPerpus) { dariPerpus = false; history.back(); return; }
-  history.replaceState(null, '', location.pathname + location.search); rute();
+  // Dibuka langsung dari tautan: tutup ke halaman volumenya.
+  const v = B.ep && B.ep.vol;
+  history.replaceState(null, '', location.pathname + location.search + (v ? '#vol-' + nn(v.no) : '')); rute();
 }
-function tutupTampilan() {
+function tutupTampilan(vol) {
+  const dariBaca = !!B.ep;
   $('baca').hidden = true; document.body.classList.remove('baca-buka'); $('lanjutKah').hidden = true;
-  document.title = 'Kasus Kos · Komik Kos Tanggal Tua';
-  if (B.ep) { B.ep = null; gambarPerpus(); }
+  document.title = vol ? `Volume ${nn(vol.no)}${vol.judul ? ': ' + vol.judul : ''} · Kasus Kos` : 'Kasus Kos · Komik Kos Tanggal Tua';
+  B.ep = null;
+  const ganti = VOL !== (vol || null);
+  VOL = vol || null;
+  if (ganti || dariBaca) { gambarPerpus(); if (ganti) scrollTo(0, 0); }
 }
 document.addEventListener('click', (e) => { if (e.target.closest('[data-ep]')) dariPerpus = true; });
 
 // #v01e01 membuka episode, #v01e01-5 membuka halaman 5
 function rute() {
+  const mv = /^#vol-(\d+)$/i.exec(location.hash);
+  if (mv) { const v = DATA.volume.find((x) => x.no === +mv[1]); tutupTampilan(v || null); return; }
   const m = /^#([a-z0-9]+)(?:-(\d+))?$/i.exec(location.hash);
   const ep = m && cariEp(m[1]);
-  if (!ep) { tutupTampilan(); return; }
+  if (!ep) { tutupTampilan(null); return; }
   if (B.ep !== ep) buka(ep, m[2] ? Math.max(0, +m[2] - 1) : null);
 }
 addEventListener('hashchange', rute);
@@ -316,5 +351,5 @@ function toast(t) { const el = $('toast'); el.textContent = t; el.hidden = false
     $('ikutiPerpus').innerHTML = ikuti();
     return;
   }
-  gambarPerpus(); rute();
+  rute(); if (!VOL && !B.ep) gambarPerpus();
 })();

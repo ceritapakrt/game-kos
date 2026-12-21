@@ -28,7 +28,7 @@ export const CONFIG = {
   // Kode yang diawali "ISI-" diabaikan (contoh saja). Huruf besar/kecil tidak berpengaruh.
   // Setelah mengubah file ini: naikkan VERSI di sw.js.
   kodeRahasia: [
-    'ISI-KODE-SHORT-1', // GANTI dengan kode yang Bapak tulis di komentar sematan Short 1
+    'AMPLOP', // Short 1 (komentar sematan)
   ],
   // ID pengukuran Google Analytics 4 (contoh 'G-ABC123XYZ'). Kosong = tidak ada yang dimuat.
   ga4: 'G-61YCQXQT6C',

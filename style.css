@@ -265,3 +265,19 @@ button { font-family: inherit; }
 .kol.emas.dapat { background: linear-gradient(160deg, rgba(255,217,112,.35), rgba(200,146,31,.35)); border-color: #f2c94c; }
 .kol.rahasia.kunci b { letter-spacing: 2px; }
 .kol.rahasia.kunci small { font-style: italic; color: #ffd970; opacity: .9; }
+/* v1.3: nama, lanjutkan, keluar, pasang */
+.pil-profil { border: 2px solid rgba(255,246,229,.45); background: rgba(0,0,0,.35); color: #fff; font-weight: 800; font-size: 13px; padding: 8px 11px; border-radius: 999px; cursor: pointer; max-width: 120px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.btn.lanjutkan { background: linear-gradient(135deg, #2f9e5b, #1f7a43); color: #fff; }
+.btn.lanjutkan small { display: block; font-weight: 600; font-size: 12px; opacity: .9; margin-top: 2px; }
+.btn.pasang { background: linear-gradient(135deg, #3b6fd8, #2a4fa8); color: #fff; font-size: 14px; }
+.input-nama { text-transform: none; letter-spacing: 0; font-size: 22px; }
+.profil-reset { margin-top: 14px; padding-top: 14px; border-top: 1px dashed rgba(255,246,229,.3); text-align: left; }
+.profil-reset h3 { margin: 0 0 6px; font-size: 16px; color: #fff; }
+.profil-reset p { margin: 0 0 10px; font-size: 13px; opacity: .85; line-height: 1.4; }
+.btn.bahaya { background: rgba(214,69,69,.18); color: #ffb3b3; border: 2px solid rgba(214,69,69,.6); box-shadow: none; width: 100%; }
+.btn.bahaya.yakin { background: #d64545; color: #fff; animation: denyut 1s infinite; }
+.langkah-pasang { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; text-align: left; counter-reset: lp; }
+.langkah-pasang li { display: flex; gap: 12px; align-items: center; background: rgba(255,246,229,.1); border-radius: 14px; padding: 12px; font-size: 15px; line-height: 1.35; }
+.ikon-ios { flex: none; width: 44px; height: 44px; border-radius: 12px; background: #fff; color: #1a73e8; display: flex; align-items: center; justify-content: center; }
+.ikon-ios svg { width: 26px; height: 26px; }
+.ikon-ios.teks { font-size: 13px; font-weight: 800; }

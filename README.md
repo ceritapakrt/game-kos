@@ -8,7 +8,7 @@ Semua ada di `js/config.js`:
 - `produk.url` : link satu produk (misal Tantangan Hemat 30 Hari) yang tampil di layar akhir. Kosong = tidak tampil.
 - `episode.*` : link video per tema kartu (boleh kosong, otomatis pakai link kanal)
 - `ga4` : ID pengukuran Google Analytics 4 (contoh `G-ABC123XYZ`). Kosong = GA tidak dimuat.
-- `kodeRahasia` : daftar kode rahasia, satu per Short. Ganti `ISI-KODE-SHORT-1` dengan kode yang ditulis di komentar sematan Short. Kode berawalan `ISI-` diabaikan.
+- `kodeRahasia` : daftar kode rahasia, satu per Short (sekarang: `AMPLOP` untuk Short 1). Tambah satu baris untuk tiap Short baru; kode lama tetap berlaku. Kode berawalan `ISI-` diabaikan.
 - `shortTerbaru` : link Short terbaru, untuk tombol "Kirim ke Pak RT" dan ajakan cari kode. Kosong = kanal YouTube.
 
 Tombol yang link-nya kosong otomatis disembunyikan.
@@ -54,3 +54,12 @@ Alamat: `/komik/` (kos.littlefindsbylia.my.id/komik). Gratis, untuk 13 tahun ke 
 - Gambar per episode di `komik/vol-01/ep-01/` (01.jpg, 02.jpg, …, sampul.jpg kecil untuk daftar).
 - Service worker game sengaja tidak menyentuh `/komik/`, jadi episode baru langsung terlihat tanpa menaikkan `VERSI`.
 - Event GA4: `komik_buka`, `komik_halaman` (halaman, bonus), `komik_tamat`, `komik_lanjut`, `share` (jenis komik), `klik_akun` dan `klik_main_game` dengan `sumber: komik`.
+
+## v1.3
+- Nama pemain ditanya sekali sebelum main pertama (bisa diubah lewat tombol 👤 di menu). Muncul di kisah versi Pak RT dan kartu hasil.
+- 👤 juga berisi **Hapus semua data game** (dua kali ketuk). Nama, suara, dan kode yang sudah dipakai tetap.
+- Ronde tersimpan otomatis setelah tiap langkah (`kosTanggalTua.run`); menu menampilkan **Lanjutkan permainan**.
+- Tombol kembali di HP saat bermain memunculkan "Keluar dari permainan?"; kembali dua kali = keluar ke menu.
+- Tombol **📲 Pasang di HP** muncul setelah satu ronde tamat (Android: dialog pasang; iPhone: petunjuk Bagikan → Tambahkan ke Layar Utama). Hilang bila sudah terpasang.
+- Komik: rak sampul volume → halaman volume (`#vol-01`) → episode. Sampul volume dari `volume.sampul` di `komik/data/komik.json` (diisi tombol Dorong sampul volume di Studio Episode); tanpa itu memakai sampul episode pertama.
+- GA baru: run_lanjut, run_keluar, nama_isi, data_reset, pasang, komik_volume.

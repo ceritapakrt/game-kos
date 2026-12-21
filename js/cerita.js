@@ -89,14 +89,15 @@ export function nilaiPakRT(st) {
   return Math.min(10, v);
 }
 
-export function buatCerita(st) {
+export function buatCerita(st, nama = '') {
   const menang = st.hariAkhir > st.hariMaks;
   const lama = menang ? `${st.hariMaks} hari` : `${st.hariAkhir} hari`;
-  const buka = menang ? `Ini kisah ${lama}mu di kos, versi aku. Aku bercerita jujur. Maaf.` : `Ini kisahmu di kos. Cuma ${lama}. Singkat, seperti saldomu.`;
+  const sapa = nama ? `${nama}, ini` : 'Ini';
+  const buka = menang ? `${sapa} kisah ${lama}mu di kos, versi aku. Aku bercerita jujur. Maaf.` : `${sapa} kisahmu di kos. Cuma ${lama}. Singkat, seperti saldomu.`;
   const baris = momen(st).map((e, i) => (kartuId(e.id).emas ? `Hari ${e.hari} aku turun tangan sendiri. Kamu memilih "${kartuId(e.id)[e.kunci].l}". ${e.kunci === 'b' ? 'Harga dirimu tinggi. Aku mencatatnya.' : 'Jangan bilang siapa-siapa.'}` : kalimat(e, i + st.hari))).filter(Boolean);
   const kunciTutup = st.akhir === 'diusir' ? 'diusir' + (st.sebab === 'nama' ? 'nama' : 'saldo') : st.akhir;
   const tutup = PENUTUP[kunciTutup] || 'Kesimpulanku: kamu masih hidup. Itu cukup.';
-  return { judul: 'Kisahmu versi Pak RT', buka, baris, tutup, nilai: nilaiPakRT(st), akhir: AKHIR[st.akhir] ? AKHIR[st.akhir].judul : '' };
+  return { judul: nama ? `Kisah ${nama} versi Pak RT` : 'Kisahmu versi Pak RT', buka, baris, tutup, nilai: nilaiPakRT(st), akhir: AKHIR[st.akhir] ? AKHIR[st.akhir].judul : '' };
 }
 
 // Teks polos untuk disalin (kolom komentar YouTube tidak suka link, jadi tidak ada link).

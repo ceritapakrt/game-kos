@@ -1,7 +1,7 @@
 {
  "versi": 1,
  "judul": "Kasus Kos",
- "diperbarui": "2026-12-19T13:31:44.196Z",
+ "diperbarui": "2026-12-21T01:04:16.915Z",
  "volume": [
   {
    "no": 1,
@@ -143,6 +143,96 @@
       }
      ],
      "sumber": "smxtxo360uir2:emxufjr3p12cg"
+    },
+    {
+     "id": "v01e04",
+     "no": 4,
+     "judul": "Kasus Pahlawan Misterius Minimarket",
+     "teaser": "Siapa superhero yang menyabotase belanjaan Bu Tagih?",
+     "tanggal": "2026-12-21",
+     "rev": "mxwkmwfv",
+     "sampul": "vol-01/ep-04/sampul.jpg",
+     "halaman": [
+      {
+       "src": "vol-01/ep-04/01.jpg"
+      },
+      {
+       "src": "vol-01/ep-04/02.jpg"
+      },
+      {
+       "src": "vol-01/ep-04/03.jpg"
+      },
+      {
+       "src": "vol-01/ep-04/04.jpg"
+      },
+      {
+       "src": "vol-01/ep-04/05.jpg"
+      },
+      {
+       "src": "vol-01/ep-04/06.jpg"
+      },
+      {
+       "src": "vol-01/ep-04/07.jpg"
+      },
+      {
+       "src": "vol-01/ep-04/08.jpg"
+      },
+      {
+       "src": "vol-01/ep-04/09.jpg"
+      },
+      {
+       "src": "vol-01/ep-04/10.jpg"
+      },
+      {
+       "src": "vol-01/ep-04/11.jpg"
+      }
+     ],
+     "sumber": "smxtxo360uir2:emxugon573u11"
+    },
+    {
+     "id": "v01e05",
+     "no": 5,
+     "judul": "Dia Pakai Dua Karet",
+     "teaser": "Mantan Dodo cuma ninggalin dua karet merah.",
+     "tanggal": "2026-12-21",
+     "rev": "mxwko00j",
+     "sampul": "vol-01/ep-05/sampul.jpg",
+     "halaman": [
+      {
+       "src": "vol-01/ep-05/01.jpg"
+      },
+      {
+       "src": "vol-01/ep-05/02.jpg"
+      },
+      {
+       "src": "vol-01/ep-05/03.jpg"
+      },
+      {
+       "src": "vol-01/ep-05/04.jpg"
+      },
+      {
+       "src": "vol-01/ep-05/05.jpg"
+      },
+      {
+       "src": "vol-01/ep-05/06.jpg"
+      },
+      {
+       "src": "vol-01/ep-05/07.jpg"
+      },
+      {
+       "src": "vol-01/ep-05/08.jpg"
+      },
+      {
+       "src": "vol-01/ep-05/09.jpg"
+      },
+      {
+       "src": "vol-01/ep-05/10.jpg"
+      },
+      {
+       "src": "vol-01/ep-05/11.jpg"
+      }
+     ],
+     "sumber": "smxtxo360uir2:emxwjo8jn3cl0"
     }
    ]
   }

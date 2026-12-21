@@ -1,7 +1,7 @@
 {
  "versi": 1,
  "judul": "Kasus Kos",
- "diperbarui": "2026-12-21T01:03:25.627Z",
+ "diperbarui": "2026-12-21T01:04:16.915Z",
  "volume": [
   {
    "no": 1,
@@ -188,6 +188,51 @@
       }
      ],
      "sumber": "smxtxo360uir2:emxugon573u11"
+    },
+    {
+     "id": "v01e05",
+     "no": 5,
+     "judul": "Dia Pakai Dua Karet",
+     "teaser": "Mantan Dodo cuma ninggalin dua karet merah.",
+     "tanggal": "2026-12-21",
+     "rev": "mxwko00j",
+     "sampul": "vol-01/ep-05/sampul.jpg",
+     "halaman": [
+      {
+       "src": "vol-01/ep-05/01.jpg"
+      },
+      {
+       "src": "vol-01/ep-05/02.jpg"
+      },
+      {
+       "src": "vol-01/ep-05/03.jpg"
+      },
+      {
+       "src": "vol-01/ep-05/04.jpg"
+      },
+      {
+       "src": "vol-01/ep-05/05.jpg"
+      },
+      {
+       "src": "vol-01/ep-05/06.jpg"
+      },
+      {
+       "src": "vol-01/ep-05/07.jpg"
+      },
+      {
+       "src": "vol-01/ep-05/08.jpg"
+      },
+      {
+       "src": "vol-01/ep-05/09.jpg"
+      },
+      {
+       "src": "vol-01/ep-05/10.jpg"
+      },
+      {
+       "src": "vol-01/ep-05/11.jpg"
+      }
+     ],
+     "sumber": "smxtxo360uir2:emxwjo8jn3cl0"
     }
    ]
   }

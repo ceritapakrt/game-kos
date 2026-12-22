@@ -1,7 +1,7 @@
 {
  "versi": 1,
  "judul": "Kasus Kos",
- "diperbarui": "2026-12-22T00:08:56.819Z",
+ "diperbarui": "2026-12-22T06:12:55.659Z",
  "volume": [
   {
    "no": 1,
@@ -468,6 +468,51 @@
       }
      ],
      "sumber": "smxx8s913apm1:emxx9etp033eq"
+    },
+    {
+     "id": "v02e03",
+     "no": 3,
+     "judul": "Suara Kampung Halaman di Ruang Kuliah Kosong Lantai Tiga",
+     "teaser": "Kenapa suara kampung halaman bergema dari ruang kuliah kosong malam-malam?",
+     "tanggal": "2026-12-22",
+     "rev": "mxyb4ru3",
+     "sampul": "vol-02/ep-03/sampul.jpg",
+     "halaman": [
+      {
+       "src": "vol-02/ep-03/01.jpg"
+      },
+      {
+       "src": "vol-02/ep-03/02.jpg"
+      },
+      {
+       "src": "vol-02/ep-03/03.jpg"
+      },
+      {
+       "src": "vol-02/ep-03/04.jpg"
+      },
+      {
+       "src": "vol-02/ep-03/05.jpg"
+      },
+      {
+       "src": "vol-02/ep-03/06.jpg"
+      },
+      {
+       "src": "vol-02/ep-03/07.jpg"
+      },
+      {
+       "src": "vol-02/ep-03/08.jpg"
+      },
+      {
+       "src": "vol-02/ep-03/09.jpg"
+      },
+      {
+       "src": "vol-02/ep-03/10.jpg"
+      },
+      {
+       "src": "vol-02/ep-03/11.jpg"
+      }
+     ],
+     "sumber": "smxx8s913apm1:emxy3o41ywpce"
     }
    ],
    "sampul": "vol-02/sampul.jpg",

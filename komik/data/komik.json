@@ -1,7 +1,7 @@
 {
  "versi": 1,
  "judul": "Kasus Kos",
- "diperbarui": "2026-12-21T12:50:13.751Z",
+ "diperbarui": "2026-12-22T00:08:56.819Z",
  "volume": [
   {
    "no": 1,
@@ -469,7 +469,9 @@
      ],
      "sumber": "smxx8s913apm1:emxx9etp033eq"
     }
-   ]
+   ],
+   "sampul": "vol-02/sampul.jpg",
+   "rev": "mxxy4ovn"
   }
  ]
 }

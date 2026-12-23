@@ -1,6 +1,6 @@
 // Service worker: game tetap bisa dimainkan offline setelah dibuka sekali.
 // Naikkan VERSI setiap kali ada perubahan file supaya pemain mendapat versi baru.
-const VERSI = 'kos-v1.4.3';
+const VERSI = 'kos-v1.5.0';
 const FILE = [
   './',
   'index.html',
@@ -18,6 +18,7 @@ const FILE = [
   'js/cerita.js',
   'js/share.js',
   'js/kode.js',
+  'js/kode-bersama.js',
   'aset/latar/dapur.webp',
   'aset/latar/gerbang.webp',
   'aset/latar/jemuran.webp',
@@ -72,7 +73,7 @@ self.addEventListener('fetch', (e) => {
     return;
   }
   // Kode dan tampilan (js, css, manifest): ambil dari server dulu supaya pembaruan langsung terasa, cache hanya cadangan offline.
-  if (/\.(js|css|webmanifest)$/.test(url.pathname)) {
+  if (/\.(js|css|webmanifest|json)$/.test(url.pathname)) {
     e.respondWith(fetch(req, { cache: 'no-cache' }).then((res) => {
       if (res.ok) { const salin = res.clone(); caches.open(VERSI).then((c) => c.put(req, salin)); }
       return res;

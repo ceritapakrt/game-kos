@@ -13,6 +13,9 @@ Semua ada di `js/config.js`:
 
 Tombol yang link-nya kosong otomatis disembunyikan.
 
+## Kode bersama dengan Mampir Dulu! (v1.5)
+Kode Short baru didaftarkan dari Studio Kos (langkah Kirim) ke `kode/daftar.json`. `js/kode-bersama.js` membacanya, memeriksa isinya, lalu membuat Kartu Emas dan kartu warga dengan hadiah yang besarnya sudah tetap. Tidak perlu menaikkan `VERSI` untuk kode baru. Tujuh kode awal di `js/kode.js` tetap menjadi syarat akhir Kolektor Warga, kartu warga dari Short baru tidak menambah syaratnya. Lolos sampai gajian memberi kode untuk Mampir Dulu! (`silang` di `js/config.js`), dan kode `JURAGANTERAS` didapat dari game itu.
+
 ## Setelah mengubah file
 Naikkan `VERSI` di `sw.js` (misal `kos-v1.0.1`) supaya pemain mendapat versi baru.
 

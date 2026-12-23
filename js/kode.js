@@ -2,6 +2,7 @@
 // Tiap kode membuka SATU Kartu Emas sesuai cerita Short-nya (muncul di hari 3-5 Main Bebas / Akhir Bulan Kering),
 // dan saat kartu itu dimainkan, satu kartu warga masuk ke Album Warga (sekali per permainan, karena hanya satu
 // Kartu Emas per permainan). Album penuh = akhir rahasia "Kolektor Warga Gang Kenanga".
+// Kode Short BARU tidak ditambah di sini: didaftarkan dari Studio Kos ke kode/daftar.json (lihat js/kode-bersama.js).
 // Daftar ini SAMA dengan daftar di Studio Kos (azd-aamt, src/kos/data.js KODE_GAME). Setelah menambah kode:
 // naikkan VERSI di sw.js. Kode AMPLOP tetap memakai Kartu Emas lama "Pak RT Turun Tangan" (id 900).
 export const KODE_SHORT = [

@@ -281,3 +281,6 @@ button { font-family: inherit; }
 .ikon-ios { flex: none; width: 44px; height: 44px; border-radius: 12px; background: #fff; color: #1a73e8; display: flex; align-items: center; justify-content: center; }
 .ikon-ios svg { width: 26px; height: 26px; }
 .ikon-ios.teks { font-size: 13px; font-weight: 800; }
+.silang { margin-top: 14px; background: rgba(47,163,91,.18); border: 2px solid #5cc98a; border-radius: 14px; padding: 11px 12px; font-size: 14px; }
+.silang b { color: #b8f5d0; } .silang .baris2 { margin-top: 8px; }
+.silang .btn { text-decoration: none; }

@@ -5,7 +5,8 @@ import { siapkan, bunyi, getar, setSuara, suaraNyala } from './audio.js';
 import { mainkan, stinger, berhenti as berhentiMusik } from './musik.js';
 import { buatCerita, teksCerita } from './cerita.js';
 import { buatKartuHasil, buatKartuCerita, bagikanGambar, bagikanTautan, rupiah } from './share.js';
-import { KODE_SHORT, WARGA_KARTU, dataKode } from './kode.js';
+import { KODE_SHORT, WARGA_KARTU, dataKode as dataKodeAwal } from './kode.js';
+import { KODE_TAMU, idBersama, segarkanKode } from './kode-bersama.js';
 
 const $ = (id) => document.getElementById(id);
 const tunggu = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -29,6 +30,10 @@ const tiketEmas = () => simpan.antreEmas.length;
 const tulis = () => { simpan.tiketEmas = simpan.antreEmas.length; try { localStorage.setItem(KUNCI, JSON.stringify(simpan)); } catch (e) { /* penuh */ } };
 // Album Warga
 const ALBUM_TOTAL = KODE_SHORT.length;
+const SEMUA_KODE = () => [...KODE_SHORT, ...KODE_TAMU];
+const dataKode = (kode) => dataKodeAwal(kode) || KODE_TAMU.find((x) => x.kode === kode) || null;
+const wargaById = (id) => (SEMUA_KODE().find((x) => x.warga.id === id) || {}).warga || null;
+const albumTamu = () => KODE_TAMU.filter((x) => simpan.album[x.warga.id]);
 const albumPunya = () => KODE_SHORT.map((x) => x.warga.id).filter((id) => simpan.album[id]);
 const albumPenuh = () => albumPunya().length >= ALBUM_TOTAL;
 setSuara(simpan.suara);
@@ -305,8 +310,8 @@ function aturHudKondisi() {
 
 // Kartu Emas di dek yang belum sempat keluar (tumbang lebih dulu / ronde ditinggal): kodenya dikembalikan ke antrean.
 function emasBelumKeluar(s2) {
-  const id = s2.dek.find((x) => x >= 900 && x < 1000); if (id == null || s2.log.some((e) => e.id === id)) return null;
-  return s2.emasKode || (KODE_SHORT.find((x) => x.kartu === id) || {}).kode || 'AMPLOP';
+  const id = s2.dek.find((x) => (x >= 900 && x < 1000) || idBersama(x)); if (id == null || s2.log.some((e) => e.id === id)) return null;
+  return s2.emasKode || (SEMUA_KODE().find((x) => x.kartu === id) || {}).kode || 'AMPLOP';
 }
 const namaEmas = (k) => k.id === 900 ? 'Pak RT Turun Tangan' : (k.judulEmas || ({ 901: 'Pak Parkir Muncul Tiba-tiba', 902: 'Layar Tancap Sabtu Malam', 903: 'Kerupuk Mbah Kapan', 904: 'Senter Pak Hansip', 905: 'Jalan Satu Arah', 906: 'Bisikan Bendahara Kos' }[k.id] || 'Kartu Emas'));
 // Kartu Emas jenis Intip: bisikan kartu pertama hari berikutnya (dibaca dari dek; kisah berantai bisa menyela)
@@ -341,6 +346,8 @@ function buangRun() {
 function lanjutkanRun() {
   const r = bacaRun();
   if (!r) { menu(); return; }
+  // kartu dari kode Short yang datanya tidak ada lagi di HP ini diganti Kartu Emas pertama, supaya ronde tetap bisa dilanjutkan
+  r.st.dek = r.st.dek.map((id) => (idBersama(id) && !KARTU.some((k) => k.id === id) ? 900 : id));
   st = r.st; mainTerakhir = r.mainTerakhir || { mode: st.mode };
   if (r.teman) tantanganTeman = r.teman;
   if (!st.dilihat) st.dilihat = [];
@@ -523,9 +530,9 @@ function putuskan(kunci) {
   setTimeout(() => {
     const h = pilih(st, kartu, kunci);
     if (kartu.emas && WARGA_KARTU[kartu.id] && !simpan.album[WARGA_KARTU[kartu.id]]) {
-      const w = KODE_SHORT.find((x) => x.warga.id === WARGA_KARTU[kartu.id]).warga;
+      const w = wargaById(WARGA_KARTU[kartu.id]);
       simpan.album[w.id] = tanggalWITA(); tulis();
-      setTimeout(() => toast(`${w.ikon} Kartu warga ${w.nama} masuk Album Warga (${albumPunya().length}/${ALBUM_TOTAL})`, 3200), 700);
+      setTimeout(() => toast(`${w.ikon} Kartu warga ${w.nama} masuk Album Warga${kartu.bersama ? '' : ` (${albumPunya().length}/${ALBUM_TOTAL})`}`, 3200), 700);
       ga('album_warga', { warga: w.id, jumlah: albumPunya().length });
     }
     tampilHasil(h, kartu);
@@ -657,7 +664,8 @@ function tampilAkhir() {
   const baris = [...baruLencana.map((l) => `<div>${l.ikon} Lencana baru: <b>${l.nama}</b></div>`), ...jurusBaru.map((j) => `<div>${j.ikon} Jurus baru terbuka: <b>${j.nama}</b></div>`)];
   if (st.sulit === false && menang && baruLencana.some((l) => l.id === 'lolos')) baris.push('<div>🏜️ Mode <b>Akhir Bulan Kering</b> terbuka!</div>');
   if (emasBalik) baris.push('<div>✨ Kartu Emas belum sempat muncul, jadi <b>masih tersimpan</b> untuk permainan berikutnya.</div>');
-  if (st.wargaBaru) { const w = KODE_SHORT.find((x) => x.warga.id === st.wargaBaru).warga; baris.push(`<div>${w.ikon} Kartu warga baru: <b>${esc(w.nama)}</b> · Album Warga ${albumPunya().length}/${ALBUM_TOTAL}</div>`); }
+  const wb = st.wargaBaru && wargaById(st.wargaBaru);
+  if (wb) baris.push(`<div>${wb.ikon} Kartu warga baru: <b>${esc(wb.nama)}</b> · ${wb.id.startsWith('k_') ? esc(wb.gelar) : `Album Warga ${albumPunya().length}/${ALBUM_TOTAL}`}</div>`);
   if (albumPenuh() && !simpan.koleksi.kolektor && st.akhir !== 'kolektor') baris.push('<div>📒 Album Warga lengkap! Bertahan sampai gajian di Main Bebas untuk membuka akhir rahasia.</div>');
   lb.innerHTML = baris.join(''); lb.hidden = !baris.length;
   const bd = $('akhirBanding');
@@ -666,6 +674,8 @@ function tampilAkhir() {
     bd.hidden = false;
     bd.textContent = (menangLawan ? 'Kamu mengalahkan temanmu! Kirim balik tantangannya.' : sk === tantanganTeman.skor ? 'Seri dengan temanmu. Seimbang, seperti saldo dua anak kos.' : 'Temanmu masih lebih jago. Coba lagi?') + ` Temanmu: ${ringkasTeman()}.`;
   } else bd.hidden = true;
+  const sl = $('silangBox'), S = CONFIG.silang; sl.hidden = !(menang && S && S.url && S.kode && tanggalWITA() >= (S.mulai || ''));
+  if (!sl.hidden) { $('silangTeks').innerHTML = `Kamu lolos! Kode <b>${esc(S.kode)}</b> jadi modal warung di game <b>${esc(S.nama)}</b>, gratis juga.`; $('silangBuka').href = S.url; $('silangSalin').textContent = 'Salin kode'; }
   const pr = $('promoProduk');
   if (CONFIG.produk && CONFIG.produk.url) { pr.hidden = false; pr.href = CONFIG.produk.url; pr.textContent = CONFIG.produk.teks + ' ▶'; pr.onclick = () => ga('klik_produk', { ending: st.akhir }); }
   else pr.hidden = true;
@@ -692,10 +702,12 @@ function tautanTantangan() {
   if (st.sulit) u.searchParams.set('sl', '1'); u.searchParams.set('s', Math.max(0, Math.round(st.saldo)));
   u.searchParams.set('k', st.kenyang); u.searchParams.set('n', st.nama); u.searchParams.set('e', st.akhir);
   if (st.tanggal) u.searchParams.set('tg', st.tanggal.replace(/-/g, ''));
-  u.searchParams.set('dk', kodeDek(st.dek));
+  // kartu dari kode Short baru diganti Kartu Emas pertama di tautan, karena HP teman belum tentu punya kartunya
+  const umum = (id) => (idBersama(id) ? 900 : id);
+  u.searchParams.set('dk', kodeDek(st.dek.map(umum)));
   // Jejak: pilihan teman per kartu (id 2 huruf + a/b/x, huruf besar = berhasil, d/e/f = gagal)
   const KODE_GAGAL = { a: 'd', b: 'e', x: 'f' };
-  const pj = st.log.filter((e) => e.id != null).slice(0, 48).map((e) => e.id.toString(36).padStart(2, '0') + (e.berhasil === true ? e.kunci.toUpperCase() : e.berhasil === false ? KODE_GAGAL[e.kunci] : e.kunci)).join('');
+  const pj = st.log.filter((e) => e.id != null).slice(0, 48).map((e) => umum(e.id).toString(36).padStart(2, '0') + (e.berhasil === true ? e.kunci.toUpperCase() : e.berhasil === false ? KODE_GAGAL[e.kunci] : e.kunci)).join('');
   if (pj) u.searchParams.set('pj', pj);
   return u.toString();
 }
@@ -779,6 +791,11 @@ function tampilKoleksi() {
   $('albumSub').textContent = albumPenuh() ? (simpan.koleksi.kolektor ? 'Lengkap. Semua warga Gang Kenanga mengenalmu.' : 'Lengkap! Bertahan sampai gajian di Main Bebas untuk membuka akhir rahasia Kolektor Warga.') : 'Tiap Short Kos Tanggal Tua punya kode. Masukkan di 🔑 Kode Pak RT, lalu kartu wargamu keluar bersama Kartu Emas-nya.';
   $('albumGrid').innerHTML = KODE_SHORT.map((x) => { const w = x.warga, dapat = simpan.album[w.id];
     return `<div class="lenc ${dapat ? 'dapat' : 'kunci'}"><span>${dapat ? w.ikon : '❔'}</span><div><b>${dapat ? `${esc(w.nama)} · ${esc(w.gelar)}` : '???'}</b><small>${dapat ? esc(w.teks) : `Kodenya ada di Short: ${esc(x.short)}`}</small></div></div>`; }).join('');
+  // kartu warga dari Short baru: semua yang sudah didapat, ditambah beberapa petunjuk Short terbaru
+  const tamu = KODE_TAMU.filter((x) => x.kode !== 'JURAGANTERAS' || simpan.album[x.warga.id]), punya = tamu.filter((x) => simpan.album[x.warga.id]), belum = tamu.filter((x) => !simpan.album[x.warga.id]).slice(-5).reverse();
+  $('albumTamuJudul').hidden = $('albumTamuGrid').hidden = !(punya.length + belum.length);
+  $('albumTamuGrid').innerHTML = [...punya, ...belum].map((x) => { const w = x.warga, dapat = simpan.album[w.id];
+    return `<div class="lenc ${dapat ? 'dapat' : 'kunci'}"><span>${dapat ? w.ikon : '❔'}</span><div><b>${dapat ? `${esc(w.nama)} · ${esc(w.gelar)}` : '???'}</b><small>${dapat ? esc(w.teks) : `Kodenya ada di Short: ${esc(x.short)}`}</small></div></div>`; }).join('');
   $('koleksiGrid').innerHTML = URUTAN_AKHIR.map((id) => {
     const a = AKHIR[id], dapat = simpan.koleksi[id];
     return `<div class="kol ${dapat ? 'dapat' : 'kunci'}${a.emas ? ' emas' : ''}${a.rahasia || a.emas ? ' rahasia' : ''}"><img src="${gambarTokoh(a.t, a.e)}" alt="">
@@ -853,7 +870,7 @@ $('tblSuaraGame').textContent = suaraNyala() ? '🔊' : '🔇';
 
 // ---------- Kode Rahasia Pak RT ----------
 const normalKode = (t) => String(t || '').trim().toUpperCase().replace(/\s+/g, '');
-const kodeSah = () => [...KODE_SHORT.map((x) => x.kode), ...(CONFIG.kodeRahasia || []).map(normalKode)].filter((k) => k && !k.startsWith('ISI-'));
+const kodeSah = () => [...SEMUA_KODE().map((x) => x.kode), ...(CONFIG.kodeRahasia || []).map(normalKode)].filter((k) => k && !k.startsWith('ISI-'));
 $('tblKode').onclick = () => {
   bunyi('tap');
   $('inputKode').value = ''; $('kodePesan').hidden = true;
@@ -862,11 +879,21 @@ $('tblKode').onclick = () => {
   $('kodeAlbum').textContent = `📒 Album Warga ${albumPunya().length}/${ALBUM_TOTAL}`;
   $('layarKode').classList.add('aktif');
 };
-$('tblPakaiKode').onclick = () => {
+$('silangSalin').onclick = () => { const b = $('silangSalin'), k = CONFIG.silang.kode, ok = () => { b.textContent = '✓ Tersalin'; }; bunyi('tap'); try { navigator.clipboard.writeText(k).then(ok, () => { b.textContent = k; }); } catch (e) { b.textContent = k; } ga('kode_silang_salin', { kode: k }); };
+$('silangBuka').addEventListener('click', () => ga('klik_silang', { game: 'mampir_dulu' }));
+$('tblPakaiKode').onclick = async () => {
   const kode = normalKode($('inputKode').value), pesan = $('kodePesan');
   pesan.hidden = false;
   if (!kode) { pesan.className = 'kode-pesan gagal'; pesan.textContent = 'Ketik dulu kodenya.'; return; }
   if (simpan.kodeDipakai.includes(kode)) { pesan.className = 'kode-pesan gagal'; pesan.textContent = 'Kode ini sudah kamu pakai. Tunggu kode baru di Short berikutnya.'; ga('kode_tukar', { hasil: 'sudah' }); bunyi('gagal'); return; }
+  // kode baru yang belum ada di HP: ambil daftar terbaru dulu, baru dinilai
+  if (!kodeSah().includes(kode)) {
+    const t = $('tblPakaiKode'); if (t.disabled) return;
+    t.disabled = true; pesan.className = 'kode-pesan'; pesan.textContent = 'Memeriksa kode terbaru…';
+    const dapat = await segarkanKode(true); t.disabled = false;
+    if (!$('layarKode').classList.contains('aktif')) return;
+    if (!dapat && !kodeSah().includes(kode)) { pesan.className = 'kode-pesan gagal'; pesan.textContent = 'Kode belum bisa diperiksa. Sambungkan internet, lalu coba lagi.'; ga('kode_tukar', { hasil: 'offline' }); bunyi('gagal'); return; }
+  }
   if (!kodeSah().includes(kode)) { pesan.className = 'kode-pesan gagal'; pesan.textContent = 'Kode tidak dikenal. Cek lagi komentar sematan atau akhir video Short terbaru Kos Tanggal Tua.'; ga('kode_tukar', { hasil: 'salah' }); bunyi('gagal'); getar([30, 40, 30]); return; }
   simpan.kodeDipakai.push(kode); simpan.antreEmas.push(kode); tulis();
   const dk = dataKode(kode), ke = dk && KARTU.find((x) => x.id === dk.kartu);
@@ -988,6 +1015,7 @@ function bacaTantangan() {
   setLatar('teras');
   await muatAset();
   menu();
+  setTimeout(() => segarkanKode(), 1500);
   document.addEventListener('pointerdown', () => siapkan(), { once: true });
   if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 })();

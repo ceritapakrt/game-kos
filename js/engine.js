@@ -89,7 +89,7 @@ export function susunDek(seed, hari = ATUR.hari, opsi = {}) {
   };
   for (const id of opsi.kalender || []) { const k = KARTU.find((x) => x.id === id); if (k) taruh(k, 0, 11); }
   // opsi.emas: true (Kartu Emas pertama, id 900) atau id Kartu Emas Short tertentu (901 dst)
-  if (opsi.emas) taruh((typeof opsi.emas === 'number' && KARTU_EMAS_SHORT.find((k) => k.id === opsi.emas)) || KARTU_EMAS, 6, 14);
+  if (opsi.emas) taruh((typeof opsi.emas === 'number' && (KARTU_EMAS_SHORT.find((k) => k.id === opsi.emas) || KARTU.find((k) => k.emas && k.id === opsi.emas))) || KARTU_EMAS, 6, 14);
   return slot.map((k) => k.id);
 }
 
@@ -267,7 +267,9 @@ export function pilih(st, k, kunci) {
   // Kartu Emas: kartu warga masuk album saat kartunya dimainkan (pilihan apa pun)
   if (k.emas && WARGA_KARTU[k.id]) {
     const w = WARGA_KARTU[k.id]; if (!st.albumPunya) st.albumPunya = [];
-    if (!st.albumPunya.includes(w)) { st.albumPunya.push(w); st.wargaBaru = w; if (st.albumTotal && st.albumPunya.length >= st.albumTotal) st.kolektor = true; }
+    // kartu warga dari kode Short baru tidak ikut dihitung untuk akhir Kolektor Warga (syaratnya tetap tujuh warga awal)
+    if (k.bersama) st.wargaBaru = w;
+    else if (!st.albumPunya.includes(w)) { st.albumPunya.push(w); st.wargaBaru = w; if (st.albumTotal && st.albumPunya.length >= st.albumTotal) st.kolektor = true; }
   }
   const sebelum = { s: st.saldo, k: st.kenyang, n: st.nama };
   if (st.hari <= ATUR_PERTAPA.hari && tawaranMakan(k)) {

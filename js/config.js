@@ -27,6 +27,9 @@ export const CONFIG = {
   // membuka Kartu Emas "Pak RT Turun Tangan" tanpa kartu warga. Huruf besar/kecil tidak berpengaruh.
   // Setelah mengubah file ini: naikkan VERSI di sw.js.
   kodeRahasia: [],
+  // Hadiah silang: setelah lolos sampai gajian, pemain mendapat kode untuk game "Mampir Dulu!".
+  // Baru ditampilkan mulai tanggal rilisnya. Kosongkan url untuk mematikannya.
+  silang: { nama: 'Mampir Dulu!', url: 'https://warkop.littlefindsbylia.my.id/', kode: 'ANAKKOSLOLOS', mulai: '2026-12-26' },
   // ID pengukuran Google Analytics 4 (contoh 'G-ABC123XYZ'). Kosong = tidak ada yang dimuat.
   ga4: 'G-61YCQXQT6C',
   situs: 'https://kos.littlefindsbylia.my.id',

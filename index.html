@@ -63,7 +63,10 @@
     </div>
     <div class="menu-sosmed">
       <div class="sosmed-label">Ikuti Kos Tanggal Tua</div>
-      <div class="sosmed-ikon" id="sosmedMenu"></div>
+      <div class="sosmed-baris">
+        <div class="sosmed-ikon" id="sosmedMenu"></div>
+        <a class="laman-menu" data-laman="menu" target="_blank" rel="noopener" aria-label="Buka laman kami: game lain, komik, dan novel" hidden>Laman kami</a>
+      </div>
     </div>
   </section>
 
@@ -179,6 +182,7 @@
         <a class="btn komik" href="komik/" data-komik="akhir">📖 Baca komik Kasus Kos</a>
         <button id="tblPasangAkhir" class="btn pasang" hidden>📲 Pasang di HP: main lagi besok tanpa cari link</button>
       </div>
+      <div id="traktirBox" class="traktir-akhir"></div>
       <div class="silang" id="silangBox" hidden>
         <div id="silangTeks"></div>
         <div class="baris2"><button class="btn tipis" id="silangSalin">Salin kode</button><a class="btn" id="silangBuka" target="_blank" rel="noopener">Main ▶</a></div>
@@ -189,6 +193,7 @@
         <div class="ikuti-judul">Suka Pak RT dan anak kos?</div>
         <div class="ikuti-sub">Ceritanya ada tiap pagi di serial Kos Tanggal Tua.</div>
         <div class="ikuti-list" id="ikutiList"></div>
+        <a class="laman-akhir" data-laman="akhir" target="_blank" rel="noopener" hidden>Buka laman kami<small>Game lain, komik, dan novel</small></a>
       </div>
       <div class="kaki">Untuk 13 tahun ke atas · Tidak ada judi, tidak ada iklan.</div>
     </div>
@@ -305,6 +310,7 @@
 
   <div id="toast" class="toast" hidden></div>
 </div>
+<script src="js/traktir.js" defer></script>
 <script type="module" src="js/app.js"></script>
 </body>
 </html>

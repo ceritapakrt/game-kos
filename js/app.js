@@ -676,6 +676,7 @@ function tampilAkhir() {
   } else bd.hidden = true;
   const sl = $('silangBox'), S = CONFIG.silang; sl.hidden = !(menang && S && S.url && S.kode && tanggalWITA() >= (S.mulai || ''));
   if (!sl.hidden) { $('silangTeks').innerHTML = `Kamu lolos! Kode <b>${esc(S.kode)}</b> jadi modal warung di game <b>${esc(S.nama)}</b>, gratis juga.`; $('silangBuka').href = S.url; $('silangSalin').textContent = 'Salin kode'; }
+  if (CONFIG.traktir && window.Traktir && !$('traktirBox').firstChild) { $('traktirBox').innerHTML = window.Traktir.html({ tautan: CONFIG.traktir, id: 'tblTraktir' }); $('tblTraktir').addEventListener('click', () => ga('klik_traktir', { ending: st.akhir })); }
   const pr = $('promoProduk');
   if (CONFIG.produk && CONFIG.produk.url) { pr.hidden = false; pr.href = CONFIG.produk.url; pr.textContent = CONFIG.produk.teks + ' ▶'; pr.onclick = () => ga('klik_produk', { ending: st.akhir }); }
   else pr.hidden = true;
@@ -812,6 +813,7 @@ function tampilKoleksi() {
   $('layarKoleksi').classList.add('aktif'); $('layarKoleksi').scrollTop = 0;
 }
 $('tblKoleksi').onclick = () => { bunyi('tap'); tampilKoleksi(); };
+if (CONFIG.laman) document.querySelectorAll('[data-laman]').forEach((a) => { a.href = CONFIG.laman; a.hidden = false; a.addEventListener('click', () => ga('klik_laman', { dari: a.dataset.laman })); });
 document.querySelectorAll('[data-komik]').forEach((a) => a.addEventListener('click', () => ga('klik_komik', { dari: a.dataset.komik })));
 $('tblTutupKoleksi').onclick = () => { bunyi('tap'); tutupOverlay('layarKoleksi'); };
 

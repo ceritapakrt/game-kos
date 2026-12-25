@@ -281,6 +281,13 @@ button { font-family: inherit; }
 .ikon-ios { flex: none; width: 44px; height: 44px; border-radius: 12px; background: #fff; color: #1a73e8; display: flex; align-items: center; justify-content: center; }
 .ikon-ios svg { width: 26px; height: 26px; }
 .ikon-ios.teks { font-size: 13px; font-weight: 800; }
+.sosmed-baris { display: flex; justify-content: center; align-items: center; gap: 8px; }
+.sosmed-baris .sosmed-ikon { gap: 8px; }
+.laman-menu { display: grid; place-items: center; height: 40px; padding: 0 12px; border-radius: 12px; background: var(--krem); color: var(--coklat); font-size: 13px; font-weight: 800; white-space: nowrap; text-decoration: none; }
+.laman-akhir { display: block; margin-top: 10px; padding: 11px 10px; border-radius: 12px; border: 2px solid rgba(255,246,229,.35); color: var(--krem); font-weight: 800; font-size: 14px; text-decoration: none; }
+.laman-akhir small { display: block; font-size: 12px; font-weight: 600; opacity: .8; margin-top: 1px; }
+.laman-menu[hidden], .laman-akhir[hidden] { display: none; }
+.traktir-akhir { margin-top: 18px; --tk-teks: var(--krem); --tk-garis: rgba(255,246,229,.4); }
 .silang { margin-top: 14px; background: rgba(47,163,91,.18); border: 2px solid #5cc98a; border-radius: 14px; padding: 11px 12px; font-size: 14px; }
 .silang b { color: #b8f5d0; } .silang .baris2 { margin-top: 8px; }
 .silang .btn { text-decoration: none; }

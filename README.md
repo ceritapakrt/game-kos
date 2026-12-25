@@ -6,6 +6,8 @@ Untuk 13 tahun ke atas. Tanpa login, tanpa iklan, tanpa server.
 ## Yang perlu diisi
 Semua ada di `js/config.js`:
 - `produk.url` : link satu produk (misal Tantangan Hemat 30 Hari) yang tampil di layar akhir. Kosong = tidak tampil.
+- `laman` : alamat laman utama, tampil di menu dan di bagian ikuti pada layar akhir. Kosong = tidak tampil.
+- `traktir` : link Trakteer untuk tombol "Traktir Pak RT" di layar akhir. Kosong = tidak tampil. Gambarnya di `js/traktir.js`.
 - `episode.*` : link video per tema kartu (boleh kosong, otomatis pakai link kanal)
 - `ga4` : ID pengukuran Google Analytics 4 (contoh `G-ABC123XYZ`). Kosong = GA tidak dimuat.
 - `kodeRahasia` : daftar kode rahasia, satu per Short (sekarang: `AMPLOP` untuk Short 1). Tambah satu baris untuk tiap Short baru; kode lama tetap berlaku. Kode berawalan `ISI-` diabaikan.

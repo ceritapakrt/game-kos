@@ -19,6 +19,10 @@ export const CONFIG = {
     url: '',
     teks: 'Mau jurus hemat beneran? Coba Tantangan Hemat 30 Hari',
   },
+  // Laman utama, tampil di menu dan di kotak ikuti pada layar akhir. Kosongkan untuk menyembunyikannya.
+  laman: 'https://littlefindsbylia.my.id/?utm_source=sampai_gajian&utm_medium=game',
+  // Tombol "Traktir Pak RT" (Trakteer), hanya di layar akhir. Kosongkan untuk menyembunyikannya.
+  traktir: 'https://trakteer.id/littlefindsbylia',
   // Link Short YouTube terbaru untuk tombol "Kirim kisahku ke Pak RT" dan pengingat kode rahasia.
   // Kosong = membuka kanal YouTube Kos Tanggal Tua.
   shortTerbaru: '',

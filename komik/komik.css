@@ -100,7 +100,10 @@ button { font-family: inherit; cursor: pointer; }
 .pita-bonus { position: absolute; top: 14px; right: -38px; transform: rotate(35deg); background: var(--oranye); color: #fff; font-weight: 900; font-size: 13px; padding: 5px 44px; box-shadow: 0 3px 8px rgba(0,0,0,.35); text-align: center; line-height: 1.15; }
 .pita-bonus small { display: block; font-size: 9.5px; font-weight: 700; }
 
-.tamat { position: absolute; inset: 0; background: linear-gradient(180deg, #2a1e33, #1d1424); color: var(--krem); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; padding: 18px; text-align: center; overflow-y: auto; }
+.tamat { position: absolute; inset: 0; background: linear-gradient(180deg, #2a1e33, #1d1424); color: var(--krem); display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 18px; text-align: center; overflow-y: auto; }
+.tamat > * { flex-shrink: 0; }
+.tamat > :first-child { margin-top: auto; }
+.tamat > :last-child { margin-bottom: auto; }
 .tamat .kecil-atas { font-size: 13px; color: var(--oranye2); font-weight: 800; letter-spacing: .5px; text-transform: uppercase; }
 .tamat h2 { margin: 0; font-size: 26px; font-weight: 900; }
 .tamat img.kucing { width: 34%; max-width: 140px; }
@@ -143,3 +146,9 @@ button { font-family: inherit; cursor: pointer; }
 .vol-info .mulai-vol { margin-top: 6px; min-width: 220px; }
 @media (min-width: 700px) { .vol-atas { flex-direction: row; align-items: flex-start; text-align: left; } .vol-info { align-items: flex-start; } }
 .judul-daftar { margin: 26px 0 12px; font-size: 18px; border-bottom: 2px solid rgba(255,246,229,.15); padding-bottom: 8px; }
+
+/* ---------- Traktir Pak RT ---------- */
+.traktir-komik { --tk-teks: var(--krem); --tk-garis: rgba(255,246,229,.4); }
+.rak + .traktir-komik { margin: 34px 0 6px; }
+.tamat .traktir-komik { --tk-u: .92px; margin-top: 4px; }
+@media (max-width: 380px) { .tamat { gap: 7px; padding: 10px 14px; } .tamat .btn { font-size: 14px; padding: 10px 8px; } .tamat h2 { font-size: 23px; } .tamat .traktir-komik { --tk-u: .86px; margin-top: 2px; } }

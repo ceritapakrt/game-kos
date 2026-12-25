@@ -35,7 +35,11 @@ const ikuti = () => Object.entries(CONFIG.akun || {}).filter(([, u]) => u)
 document.addEventListener('click', (e) => {
   const a = e.target.closest('[data-akun]'); if (a) ga('klik_akun', { akun: a.dataset.akun });
   const g = e.target.closest('[data-game]'); if (g) ga('klik_main_game', { dari: g.dataset.game });
+  const t = e.target.closest('.tk-tombol'); if (t) ga('klik_traktir', { dari: t.dataset.klik });
 });
+
+// Tombol Traktir Pak RT (../js/traktir.js, sama dengan game). Kosongkan CONFIG.traktir untuk menyembunyikannya.
+const traktir = (dari) => (CONFIG.traktir && window.Traktir ? `<div class="traktir-komik">${window.Traktir.html({ tautan: CONFIG.traktir, klik: dari })}</div>` : '');
 
 // ---------- Data ----------
 let DATA = null;
@@ -126,7 +130,7 @@ function gambarPerpus() {
         <span class="no">Vol ${nn(v.no)}</span>${st ? `<span class="tanda ${st.kelas}">${st.teks}</span>` : ''}</div>
       <div class="teks"><div class="judul">${esc(v.judul || 'Volume ' + nn(v.no))}</div>
         <div class="meta">${v.genre ? `<span class="genre">${esc(v.genre)}</span>` : ''}<span>${v.episode.length} episode${bonus ? ` · +${bonus} bonus` : ''}</span></div></div></a>`;
-  }).join('')}</div>`;
+  }).join('')}</div>${traktir('komik_rak')}`;
 }
 $('isiPerpus').addEventListener('click', (e) => {
   const a = e.target.closest('[data-rak]'); if (!a) return;
@@ -161,11 +165,11 @@ const jumlah = () => B.ep.halaman.length; // indeks jumlah() = halaman "Tamat"
 function htmlMuka(i) {
   const ep = B.ep;
   if (i >= jumlah()) {
-    const pos = DAFTAR.indexOf(ep), berikut = DAFTAR[pos + 1];
+    const pos = DAFTAR.indexOf(ep), berikut = DAFTAR[pos + 1], ajakan = traktir('komik_tamat');
     return `<div class="tamat">
       <div class="kecil-atas">${esc(labelEp(ep))}</div>
       <h2>Tamat</h2>
-      <img class="kucing" src="../aset/tokoh/pakrt-santai.webp" alt="">
+      ${ajakan ? '' : '<img class="kucing" src="../aset/tokoh/pakrt-santai.webp" alt="">'}
       ${berikut ? `<div class="berikut">Berikutnya: ${esc(labelEp(berikut))}<br><b>${esc(berikut.judul || '')}</b></div>
         <button class="btn utama" data-aksi="berikut">Baca episode berikutnya ▶</button>`
         : '<div class="berikut">Episode baru menyusul. Ikuti Kos Tanggal Tua supaya tidak ketinggalan.</div>'}
@@ -174,6 +178,7 @@ function htmlMuka(i) {
       <div style="display:flex;gap:8px;width:100%;max-width:330px">
         <button class="btn tipis" style="flex:1" data-aksi="bagikan">Bagikan</button>
         <button class="btn tipis" style="flex:1" data-aksi="daftar">Daftar episode</button></div>
+      ${ajakan}
     </div>`;
   }
   const h = ep.halaman[i];
